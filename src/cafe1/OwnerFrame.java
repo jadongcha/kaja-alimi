@@ -362,6 +362,21 @@ public class OwnerFrame extends BaseFrame {
                 }
             }
         });
+        addCafeButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                new CafeInfoFrame(owner, null, OwnerFrame.this).setVisible(true);
+            }
+        });
+        cafeInfoButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                new CafeInfoFrame(owner, cafe, OwnerFrame.this).setVisible(true);
+            }
+        });
+        deleteCafeButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                deleteCafeList();
+            }
+        });
         addSeatButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 addSeat();
@@ -558,6 +573,19 @@ public class OwnerFrame extends BaseFrame {
         showOrders();
         CafeApp.save();
         SoundPlayer.play(SoundPlayer.DING);
+    }
+
+    // [9] deleteCafeList - 카페를 목록에서 삭제 (확인창)
+    void deleteCafeList() {
+        String message = cafe.getName() + " 카페를 삭제할까요?\n자리 " + cafe.getSeats().size() + "개, 메뉴 "
+                + cafe.getMenus().size() + "개, 대기 주문 " + cafe.showRemainingOrder() + "건도 함께 지워지고 되돌릴 수 없어요.";
+        int answer = JOptionPane.showConfirmDialog(this, message, "카페 삭제", JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (answer != JOptionPane.YES_OPTION) return;
+        CafeApp.cafes.deleteCafeList(cafe.getName());
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.CLICK);
+        loadOwnerCafes(null);
     }
 
     // [11] addSeat - 추가 버튼을 누르면 새 자리 박스를 만든다
