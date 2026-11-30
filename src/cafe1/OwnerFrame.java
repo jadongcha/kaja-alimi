@@ -27,6 +27,7 @@ public class OwnerFrame extends BaseFrame {
     JLabel emptyCount;
 
     JTable menuTable;
+    DefaultTableModel menuModel;
     JTextField menuNameField;
     JTextField menuPriceField;
     JTextField menuTimeField;
@@ -226,22 +227,23 @@ public class OwnerFrame extends BaseFrame {
         menuPanel.setBounds(665, 100, 400, 300);
         panel.add(menuPanel);
 
+        // 표 안을 직접 고치지 못하게 하고, 아래 입력칸으로만 수정한다
         String[] columns = {"메뉴", "가격(원)", "제조(분)"};
-        String[][] data = {
-            {"아메리카노", "4500", "2"},
-            {"카페라떼", "5000", "3"},
-            {"바닐라라떼", "5500", "3"},
-            {"레몬에이드", "5800", "4"},
-            {"소금빵", "3800", "1"}
+        menuModel = new DefaultTableModel(columns, 0) {
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         };
-        menuTable = new JTable(data, columns);
+        menuTable = new JTable(menuModel);
         menuTable.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         menuTable.setRowHeight(24);
-        menuTable.setSelectionBackground(Color.GREEN);
+        menuTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        menuTable.setSelectionBackground(Color.ORANGE);
         menuTable.setSelectionForeground(Color.BLACK);
         menuTable.getTableHeader().setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
         menuTable.getTableHeader().setBackground(Color.BLACK);
         menuTable.getTableHeader().setForeground(Color.WHITE);
+        menuTable.getTableHeader().setReorderingAllowed(false);
         JScrollPane scroll = new JScrollPane(menuTable);
         scroll.setBounds(15, 15, 370, 150);
         menuPanel.add(scroll);
@@ -264,15 +266,15 @@ public class OwnerFrame extends BaseFrame {
         timeLabel.setBounds(295, 172, 100, 20);
         menuPanel.add(timeLabel);
 
-        menuNameField = new JTextField("카페라떼");
+        menuNameField = new JTextField();
         menuNameField.setBounds(15, 192, 150, 30);
         menuPanel.add(menuNameField);
 
-        menuPriceField = new JTextField("5000");
+        menuPriceField = new JTextField();
         menuPriceField.setBounds(175, 192, 110, 30);
         menuPanel.add(menuPriceField);
 
-        menuTimeField = new JTextField("3");
+        menuTimeField = new JTextField();
         menuTimeField.setBounds(295, 192, 90, 30);
         menuPanel.add(menuTimeField);
 
@@ -411,6 +413,31 @@ public class OwnerFrame extends BaseFrame {
                 saveSeat();
             }
         });
+        // 표에서 메뉴를 고르면 입력칸에 채워 준다
+        menuTable.getSelectionModel().addListSelectionListener(e -> {
+            int row = menuTable.getSelectedRow();
+            if (row >= 0 && cafe != null && row < cafe.getMenus().size()) {
+                MenuItem item = cafe.getMenus().get(row);
+                menuNameField.setText(item.getName());
+                menuPriceField.setText("" + item.getPrice());
+                menuTimeField.setText("" + item.getPrepMinutes());
+            }
+        });
+        menuAddButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                addMenu();
+            }
+        });
+        menuEditButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                updateMenu();
+            }
+        });
+        menuDeleteButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                deleteMenu();
+            }
+        });
     }
 
     // 이 점주의 카페 목록을 콤보박스에 다시 넣고, select 카페(없으면 첫 카페)를 보여준다
@@ -441,7 +468,11 @@ public class OwnerFrame extends BaseFrame {
         saveSeatButton.setEnabled(hasCafe);
         cafeInfoButton.setEnabled(hasCafe);
         deleteCafeButton.setEnabled(hasCafe);
+        menuAddButton.setEnabled(hasCafe);
+        menuEditButton.setEnabled(hasCafe);
+        menuDeleteButton.setEnabled(hasCafe);
         countEmptySeat();
+        showMenuInfo();
     }
 
     // [11] addSeat - 추가 버튼을 누르면 새 자리 박스를 만든다
@@ -513,10 +544,119 @@ public class OwnerFrame extends BaseFrame {
         }
     }
 
+    // [20] showMenuInfo - 메뉴 이름, 가격, 제조 시간을 표에 보여준다
+    void showMenuInfo() {
+        menuModel.setRowCount(0);
+        if (cafe == null) return;
+        for (MenuItem item : cafe.getMenus()) {
+            menuModel.addRow(new Object[] {item.getName(), item.getPrice(), item.getPrepMinutes()});
+        }
+    }
+
+    // 입력칸 값을 읽어 메뉴로 만든다. 잘못 입력했으면 메시지를 띄우고 null
+    // 가격과 제조 시간은 숫자만 받는다
+    private MenuItem readMenuFields() {
+        String name = menuNameField.getText().trim();
+        if (name.isEmpty()) {
+            showMenuError("메뉴 이름을 입력하세요.");
+            return null;
+        }
+        if (name.contains("|") || name.contains(",") || name.contains(":")) {
+            showMenuError("메뉴 이름에 | , : 는 쓸 수 없어요.");
+            return null;
+        }
+        try {
+            int price = Integer.parseInt(menuPriceField.getText().trim());
+            int time = Integer.parseInt(menuTimeField.getText().trim());
+            if (price <= 0 || time <= 0) {
+                showMenuError("가격과 제조 시간은 0보다 커야 해요.");
+                return null;
+            }
+            if (time > 60) {
+                showMenuError("제조 시간은 60분 이하로 입력하세요.");
+                return null;
+            }
+            return new MenuItem(name, price, time);
+        } catch (NumberFormatException e) {
+            showMenuError("가격과 제조 시간은 숫자만 입력하세요.");
+            return null;
+        }
+    }
+
+    private void showMenuError(String message) {
+        SoundPlayer.play(SoundPlayer.ERROR);
+        JOptionPane.showMessageDialog(this, message, "메뉴", JOptionPane.WARNING_MESSAGE);
+    }
+
+    private void clearMenuFields() {
+        menuNameField.setText("");
+        menuPriceField.setText("");
+        menuTimeField.setText("");
+        menuTable.clearSelection();
+    }
+
+    // [21] addMenu - 메뉴를 추가한다
+    void addMenu() {
+        MenuItem item = readMenuFields();
+        if (item == null) return;
+        if (cafe.findMenu(item.getName()) != null) {
+            showMenuError("이미 있는 메뉴예요. 수정하려면 표에서 고른 뒤 [수정]을 누르세요.");
+            return;
+        }
+        cafe.getMenus().add(item);
+        showMenuInfo();
+        clearMenuFields();
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.CLICK);
+    }
+
+    // [22] updateMenu - 표에서 고른 메뉴를 입력칸 값으로 수정한다
+    void updateMenu() {
+        int row = menuTable.getSelectedRow();
+        if (row < 0) {
+            showMenuError("수정할 메뉴를 표에서 먼저 고르세요.");
+            return;
+        }
+        MenuItem input = readMenuFields();
+        if (input == null) return;
+        MenuItem item = cafe.getMenus().get(row);
+        MenuItem same = cafe.findMenu(input.getName());
+        if (same != null && same != item) {
+            showMenuError("같은 이름의 메뉴가 이미 있어요.");
+            return;
+        }
+        item.setName(input.getName());
+        item.setPrice(input.getPrice());
+        item.setPrepMinutes(input.getPrepMinutes());
+        showMenuInfo();
+        clearMenuFields();
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.CLICK);
+    }
+
+    // [23] deleteMenu - 표에서 고른 메뉴를 삭제한다
+    void deleteMenu() {
+        int row = menuTable.getSelectedRow();
+        if (row < 0) {
+            showMenuError("삭제할 메뉴를 표에서 먼저 고르세요.");
+            return;
+        }
+        MenuItem item = cafe.getMenus().get(row);
+        int answer = JOptionPane.showConfirmDialog(this, item.getName() + " 메뉴를 삭제할까요?", "메뉴 삭제",
+                JOptionPane.YES_NO_OPTION);
+        if (answer != JOptionPane.YES_OPTION) return;
+        cafe.getMenus().remove(row);
+        showMenuInfo();
+        clearMenuFields();
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.CLICK);
+    }
+
     // [27] 새로고침 (나중에 스레드에서 부를 예정)
     public void refreshScreen() {
         seatPanel.showSeats();
         countEmptySeat();
+        showMenuInfo();
     }
 
     public static void main(String[] args) {
