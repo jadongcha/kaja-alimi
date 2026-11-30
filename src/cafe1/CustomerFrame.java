@@ -202,7 +202,6 @@ public class CustomerFrame extends BaseFrame {
         refreshText.setBounds(15, 78, 170, 20);
         waitPanel.add(refreshText);
 
-        // 지금은 버튼으로 새로고침 (나중에 스레드로 30초마다 자동 새로고침)
         refreshButton = new JButton("새로고침");
         refreshButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
         refreshButton.setBackground(CafeColor.PAPER);
