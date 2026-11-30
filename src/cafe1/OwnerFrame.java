@@ -720,7 +720,7 @@ public class OwnerFrame extends BaseFrame {
         SoundPlayer.play(SoundPlayer.CLICK);
     }
 
-    // [27] 새로고침 (나중에 스레드에서 부를 예정)
+    // [27] 새로고침
     public void refreshScreen() {
         seatPanel.showSeats();
         countEmptySeat();
