@@ -1,27 +1,32 @@
 package cafe1;
 
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
-public class CustomerFrame extends JFrame {
 
+// 손님 화면: 고른 카페의 자리 배치도, 메뉴, 대기 주문·픽업 예상 시각
+public class CustomerFrame extends BaseFrame {
+
+    Customer customer;
+    Cafe cafe;
+
+    JLabel title;
     JButton listButton;
-    JComboBox<String> cafeBox;
+    JComboBox<Cafe> cafeBox;
     JButton mbtiButton;
     JButton logoutButton;
-    JPanel seatPanel;
+    SeatLayoutPanel seatPanel;
     JLabel emptyCountLabel;
     JLabel pickupLabel;
 
-    // 카페 목록에서 고른 카페로 화면 열기 (자리·메뉴·주문 표시는 다음 브랜치에서 연결)
     public CustomerFrame(Customer customer, Cafe cafe) {
-        this();
-    }
+        this.customer = customer;
 
-    public CustomerFrame() {
         setTitle("카자 알리미 - 손님");
         setSize(1000, 660);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -34,10 +39,11 @@ public class CustomerFrame extends JFrame {
         header.setBounds(0, 0, 1000, 55);
         panel.add(header);
 
-        JLabel title = new JLabel("더베이크 · 손님");
+        title = new JLabel("손님", CafeApp.icon("logo.png"), JLabel.LEFT);
+        title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
         title.setForeground(Color.WHITE);
-        title.setBounds(20, 12, 300, 30);
+        title.setBounds(15, 5, 420, 45);
         header.add(title);
 
         // 카페 목록(CafeListFrame)으로 돌아가기
@@ -55,8 +61,8 @@ public class CustomerFrame extends JFrame {
         cafeLabel.setBounds(565, 15, 40, 25);
         header.add(cafeLabel);
 
-        String[] cafes = {"더베이크", "북카페 쉼표", "카페 오늘"};
-        cafeBox = new JComboBox<String>(cafes);
+        // 등록된 모든 카페 (Vector 로 콤보박스 만들기)
+        cafeBox = new JComboBox<Cafe>(CafeApp.cafes.loadCafeList());
         cafeBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         cafeBox.setBackground(Color.LIGHT_GRAY);
         cafeBox.setBounds(600, 13, 140, 30);
@@ -84,73 +90,27 @@ public class CustomerFrame extends JFrame {
         line.setBounds(0, 55, 1000, 4);
         panel.add(line);
 
-        JLabel seatTitle = new JLabel("자리 배치도");
+        JLabel seatTitle = new JLabel("자리 배치도 · 빈자리를 클릭해 보세요");
         seatTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
         seatTitle.setForeground(Color.WHITE);
-        seatTitle.setBounds(20, 70, 200, 25);
+        seatTitle.setBounds(20, 70, 400, 25);
         panel.add(seatTitle);
 
-        seatPanel = new JPanel();
-        seatPanel.setLayout(null);
-        seatPanel.setBackground(Color.LIGHT_GRAY);
-        seatPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
-        seatPanel.setBounds(20, 98, 620, 440);
-        panel.add(seatPanel);
-
-        JLabel window = new JLabel();
-        window.setOpaque(true);
-        window.setBackground(Color.GREEN);
-        window.setBounds(30, 2, 270, 6);
-        seatPanel.add(window);
-
-        JLabel windowText = new JLabel("창가");
-        windowText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        windowText.setForeground(Color.DARK_GRAY);
-        windowText.setBounds(30, 10, 50, 20);
-        seatPanel.add(windowText);
-
-        String[] seatNames = {"1인석", "1인석", "1인석", "4인 테이블", "4인 테이블", "4인 테이블", "2인 테이블", "소파석"};
-        int[][] seatPos = {
-            {30, 40, 80, 60},
-            {125, 40, 80, 60},
-            {220, 40, 80, 60},
-            {30, 140, 170, 100},
-            {225, 140, 170, 100},
-            {30, 270, 170, 100},
-            {225, 270, 170, 100},
-            {440, 40, 140, 330}
-        };
-        boolean[] used = {true, false, true, false, true, true, false, false};
-
-        for (int i = 0; i < seatNames.length; i++) {
-            JButton seat = new JButton(seatNames[i]);
-            seat.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-            seat.setFocusPainted(false);
-            seat.setBounds(seatPos[i][0], seatPos[i][1], seatPos[i][2], seatPos[i][3]);
-            if (used[i]) {
-                seat.setBackground(Color.GRAY);
-                seat.setForeground(Color.WHITE);
-                seat.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-            } else {
-                seat.setBackground(Color.GREEN);
-                seat.setForeground(Color.BLACK);
-                seat.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 2));
+        // 배치도 패널 (보기 전용)
+        seatPanel = new SeatLayoutPanel(false, new SeatListener() {
+            public void seatClicked(Seat seat) {
+                selectSeat(seat);
             }
-            seatPanel.add(seat);
-        }
 
-        JLabel doorText = new JLabel("입구");
-        doorText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        doorText.setForeground(Color.DARK_GRAY);
-        doorText.setHorizontalAlignment(JLabel.CENTER);
-        doorText.setBounds(510, 408, 80, 20);
-        seatPanel.add(doorText);
+            public void seatDoubleClicked(Seat seat) {
+                selectSeat(seat);
+            }
 
-        JLabel door = new JLabel();
-        door.setOpaque(true);
-        door.setBackground(Color.ORANGE);
-        door.setBounds(510, 432, 80, 6);
-        seatPanel.add(door);
+            public void seatMoved(Seat seat) {
+            }
+        });
+        seatPanel.setBounds(20, 98, SeatLayoutPanel.WIDTH, SeatLayoutPanel.HEIGHT);
+        panel.add(seatPanel);
 
         JLabel usedBox = new JLabel();
         usedBox.setOpaque(true);
@@ -168,7 +128,7 @@ public class CustomerFrame extends JFrame {
         JLabel emptyBox = new JLabel();
         emptyBox.setOpaque(true);
         emptyBox.setBackground(Color.GREEN);
-        emptyBox.setBorder(BorderFactory.createLineBorder(Color.ORANGE));
+        emptyBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         emptyBox.setBounds(112, 551, 16, 16);
         panel.add(emptyBox);
 
@@ -178,7 +138,7 @@ public class CustomerFrame extends JFrame {
         emptyText.setBounds(134, 548, 60, 22);
         panel.add(emptyText);
 
-        emptyCountLabel = new JLabel("빈자리 4 / 8");
+        emptyCountLabel = new JLabel("빈자리 0 / 0");
         emptyCountLabel.setOpaque(true);
         emptyCountLabel.setBackground(Color.ORANGE);
         emptyCountLabel.setForeground(Color.BLACK);
@@ -247,10 +207,79 @@ public class CustomerFrame extends JFrame {
         refreshText.setForeground(Color.DARK_GRAY);
         refreshText.setBounds(15, 78, 200, 20);
         waitPanel.add(refreshText);
+
+        addEvents();
+        cafeBox.setSelectedItem(cafe);
+        showCafeInfo(cafe);
+    }
+
+    // 버튼 이벤트 연결
+    private void addEvents() {
+        logoutButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                logout();
+            }
+        });
+        listButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                new CafeListFrame(customer).setVisible(true);
+            }
+        });
+        cafeBox.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Cafe selected = (Cafe) cafeBox.getSelectedItem();
+                if (selected != null && selected != cafe) {
+                    showCafeInfo(selected);
+                }
+            }
+        });
+    }
+
+    // [10] showCafeInfo - 고른 카페의 자리, 메뉴, 주문을 보여준다
+    void showCafeInfo(Cafe selected) {
+        cafe = selected;
+        title.setText(cafe.getName() + " · 손님");
+        seatPanel.setCafe(cafe);
+        countEmptySeat();
+    }
+
+    // 손님이 자리를 클릭했을 때
+    void selectSeat(Seat seat) {
+        try {
+            notAvailableSeatWarning(seat);
+            SoundPlayer.play(SoundPlayer.CLICK);
+            String where = SeatLayoutPanel.isWindowSeat(seat) ? "창가" : "안쪽";
+            JOptionPane.showMessageDialog(this, where + " " + seat.getName() + " 자리가 비어 있어요.\n"
+                    + "도착하면 이 자리에 앉아 보세요!", "빈자리", JOptionPane.INFORMATION_MESSAGE);
+        } catch (SeatOccupiedException e) {
+            SoundPlayer.play(SoundPlayer.ERROR);
+            JOptionPane.showMessageDialog(this, e.getMessage(), "사용 중인 자리", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    // [19] notAvailableSeatWarning - 사용 중인 자리를 고르면 SeatOccupiedException 으로 경고한다
+    void notAvailableSeatWarning(Seat seat) throws SeatOccupiedException {
+        if (seat.isOccupied()) {
+            throw new SeatOccupiedException("이미 사용 중인 자리예요.\n초록색 빈자리를 골라 주세요.");
+        }
+    }
+
+    // [18] 빈자리 수 표시
+    void countEmptySeat() {
+        emptyCountLabel.setText("빈자리 " + cafe.countEmptySeat() + " / " + cafe.getSeats().size());
+    }
+
+    // [27] 새로고침 (나중에 스레드에서 부를 예정)
+    public void refreshScreen() {
+        seatPanel.showSeats();
+        countEmptySeat();
     }
 
     public static void main(String[] args) {
-        CustomerFrame frame = new CustomerFrame();
+        CafeApp.init();
+        Customer sample = (Customer) CafeApp.users.findById("minseo");
+        CustomerFrame frame = new CustomerFrame(sample, CafeApp.cafes.loadCafeList().get(0));
         frame.setVisible(true);
     }
 }
