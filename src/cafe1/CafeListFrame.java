@@ -23,6 +23,11 @@ public class CafeListFrame extends JFrame {
     JPanel listPanel;
     JButton[] goButtons;
 
+    // 로그인한 계정으로 화면 열기 (기능은 다음 브랜치에서 연결)
+    public CafeListFrame(Customer customer) {
+        this();
+    }
+
     public CafeListFrame() {
         setTitle("카자 알리미 - 카페 목록");
         setSize(1000, 660);

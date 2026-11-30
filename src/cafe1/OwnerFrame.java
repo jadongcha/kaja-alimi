@@ -26,6 +26,11 @@ public class OwnerFrame extends JFrame {
 
     JButton orderDoneButton;
 
+    // 로그인한 계정으로 화면 열기 (기능은 다음 브랜치에서 연결)
+    public OwnerFrame(Owner owner) {
+        this();
+    }
+
     public OwnerFrame() {
         setTitle("카자 알리미 - 가게");
         setSize(1100, 700);
