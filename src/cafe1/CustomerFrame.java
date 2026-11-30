@@ -235,6 +235,17 @@ public class CustomerFrame extends BaseFrame {
                 new CafeListFrame(customer).setVisible(true);
             }
         });
+        // 검사한 적이 있으면 결과를, 없으면 검사를 연다
+        mbtiButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                if (customer.getMyType() == null) {
+                    new MbtiTestFrame(customer).setVisible(true);
+                } else {
+                    new MbtiResultFrame(customer, customer.getMyType(), false).setVisible(true);
+                }
+            }
+        });
         refreshButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 refreshScreen();

@@ -213,6 +213,18 @@ public class CafeListFrame extends BaseFrame {
                 logout();
             }
         });
+        mbtiStartButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                new MbtiTestFrame(customer).setVisible(true);
+            }
+        });
+        mbtiResultButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+                new MbtiResultFrame(customer, customer.getMyType(), false).setVisible(true);
+            }
+        });
         // 글자를 칠 때마다 바로 검색
         searchField.addKeyListener(new KeyAdapter() {
             public void keyReleased(KeyEvent e) {
