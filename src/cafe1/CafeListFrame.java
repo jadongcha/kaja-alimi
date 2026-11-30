@@ -329,7 +329,7 @@ public class CafeListFrame extends BaseFrame {
         new CustomerFrame(customer, cafe).setVisible(true);
     }
 
-    // [27] 새로고침 (나중에 스레드에서 부를 예정)
+    // [27] 새로고침 (스레드에서 30초마다 호출)
     public void refreshScreen() {
         loadCafeList();
     }
