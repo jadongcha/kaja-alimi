@@ -249,6 +249,7 @@ public class CustomerFrame extends BaseFrame {
         refreshButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 refreshScreen();
+                restartRefreshThread();
             }
         });
         cafeBox.addActionListener(new ActionListener() {
@@ -341,7 +342,7 @@ public class CustomerFrame extends BaseFrame {
         emptyCountLabel.setText("빈자리 " + cafe.countEmptySeat() + " / " + cafe.getSeats().size());
     }
 
-    // [27] 새로고침 (나중에 스레드에서 부를 예정)
+    // [27] 새로고침 (스레드에서 30초마다 호출)
     public void refreshScreen() {
         seatPanel.showSeats();
         countEmptySeat();
