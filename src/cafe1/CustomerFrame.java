@@ -2,6 +2,8 @@ package cafe1;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 
 // 손님 화면: 고른 카페의 자리 배치도, 메뉴, 대기 주문·픽업 예상 시각
@@ -19,6 +21,9 @@ public class CustomerFrame extends BaseFrame {
     JPanel menuPanel;
     JLabel emptyCountLabel;
     JLabel pickupLabel;
+    JLabel waitText;
+    JLabel refreshText;
+    JButton refreshButton;
 
     public CustomerFrame(Customer customer, Cafe cafe) {
         this.customer = customer;
@@ -178,23 +183,39 @@ public class CustomerFrame extends BaseFrame {
         waitPanel.setBounds(665, 340, 300, 110);
         panel.add(waitPanel);
 
-        JLabel waitText = new JLabel("앞에 3건 · 약 9분");
+        waitText = new JLabel("");
         waitText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         waitText.setForeground(Color.DARK_GRAY);
         waitText.setBounds(15, 12, 250, 20);
         waitPanel.add(waitText);
 
-        pickupLabel = new JLabel("14:32 픽업 예상");
+        // 이미지: 시계 아이콘
+        pickupLabel = new JLabel("", CafeApp.icon("clock.png"), JLabel.LEFT);
         pickupLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 24));
         pickupLabel.setForeground(Color.BLACK);
         pickupLabel.setBounds(15, 36, 270, 35);
         waitPanel.add(pickupLabel);
 
-        JLabel refreshText = new JLabel("30초마다 새로고침");
+        refreshText = new JLabel("");
         refreshText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
         refreshText.setForeground(Color.DARK_GRAY);
-        refreshText.setBounds(15, 78, 200, 20);
+        refreshText.setBounds(15, 78, 170, 20);
         waitPanel.add(refreshText);
+
+        // 지금은 버튼으로 새로고침 (나중에 스레드로 30초마다 자동 새로고침)
+        refreshButton = new JButton("새로고침");
+        refreshButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
+        refreshButton.setBackground(Color.WHITE);
+        refreshButton.setForeground(Color.BLACK);
+        refreshButton.setFocusPainted(false);
+        refreshButton.setBounds(195, 74, 90, 26);
+        waitPanel.add(refreshButton);
+
+        JLabel orderNotice = new JLabel("<html>앞에 밀린 주문의 제조 시간을 더해서<br>지금 주문하면 언제 받을지 알려드려요.</html>");
+        orderNotice.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+        orderNotice.setForeground(Color.LIGHT_GRAY);
+        orderNotice.setBounds(665, 458, 300, 40);
+        panel.add(orderNotice);
 
         addEvents();
         cafeBox.setSelectedItem(cafe);
@@ -214,6 +235,11 @@ public class CustomerFrame extends BaseFrame {
                 new CafeListFrame(customer).setVisible(true);
             }
         });
+        refreshButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                refreshScreen();
+            }
+        });
         cafeBox.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Cafe selected = (Cafe) cafeBox.getSelectedItem();
@@ -231,6 +257,20 @@ public class CustomerFrame extends BaseFrame {
         seatPanel.setCafe(cafe);
         countEmptySeat();
         showMenuInfo();
+        showWaiting();
+    }
+
+    // [24][25][26] 앞에 밀린 주문 수, 대기시간, 픽업 예상 시각
+    void showWaiting() {
+        int count = cafe.showRemainingOrder();            // [26]
+        long minutes = cafe.timeWaiting().toMinutes();    // [24]
+        if (count == 0) {
+            waitText.setText("앞에 밀린 주문이 없어요");
+        } else {
+            waitText.setText("앞에 " + count + "건 · 약 " + minutes + "분");
+        }
+        pickupLabel.setText(cafe.timePickup().format(DateTimeFormatter.ofPattern("HH:mm")) + " 픽업 예상");   // [25]
+        refreshText.setText("확인 " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")));
     }
 
     // [20] showMenuInfo - 메뉴 이름과 가격을 보여준다
@@ -295,6 +335,7 @@ public class CustomerFrame extends BaseFrame {
         seatPanel.showSeats();
         countEmptySeat();
         showMenuInfo();
+        showWaiting();
     }
 
     public static void main(String[] args) {

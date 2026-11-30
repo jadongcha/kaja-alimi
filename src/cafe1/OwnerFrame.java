@@ -2,6 +2,7 @@ package cafe1;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.time.format.DateTimeFormatter;
 import java.util.Vector;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -35,7 +36,9 @@ public class OwnerFrame extends BaseFrame {
     JButton menuEditButton;
     JButton menuDeleteButton;
 
+    JButton orderTakeButton;
     JButton orderDoneButton;
+    JPanel orderPanel;
 
     public OwnerFrame(Owner owner) {
         this.owner = owner;
@@ -309,6 +312,15 @@ public class OwnerFrame extends BaseFrame {
         orderTitle.setBounds(665, 412, 200, 25);
         panel.add(orderTitle);
 
+        // 메뉴 표에서 고른 메뉴(Ctrl+클릭으로 여러 개)로 새 주문을 받는다
+        orderTakeButton = new JButton("주문 받기");
+        orderTakeButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
+        orderTakeButton.setBackground(Color.LIGHT_GRAY);
+        orderTakeButton.setForeground(Color.BLACK);
+        orderTakeButton.setFocusPainted(false);
+        orderTakeButton.setBounds(855, 408, 100, 28);
+        panel.add(orderTakeButton);
+
         // 맨 앞 주문(제조 중)을 완료로 바꾸고 다음 주문을 제조 중으로
         orderDoneButton = new JButton("제조 완료");
         orderDoneButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
@@ -318,66 +330,18 @@ public class OwnerFrame extends BaseFrame {
         orderDoneButton.setBounds(965, 408, 100, 28);
         panel.add(orderDoneButton);
 
-        JPanel orderPanel = new JPanel();
+        orderPanel = new JPanel();
         orderPanel.setLayout(null);
         orderPanel.setBackground(Color.LIGHT_GRAY);
         orderPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
         orderPanel.setBounds(665, 440, 400, 175);
         panel.add(orderPanel);
 
-        String[] orderNo = {"A-101", "A-102", "A-103"};
-        String[] orderItem = {"아메리카노 2", "카페라떼, 소금빵", "레몬에이드"};
-        String[] orderTime = {"14:18", "14:21", "14:24"};
-        String[] orderState = {"제조 중", "대기", "대기"};
-
-        for (int i = 0; i < orderNo.length; i++) {
-            int y = 12 + i * 36;
-
-            JLabel no = new JLabel(orderNo[i]);
-            no.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-            no.setForeground(Color.BLACK);
-            no.setBounds(15, y, 60, 30);
-            orderPanel.add(no);
-
-            JLabel item = new JLabel(orderItem[i]);
-            item.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-            item.setForeground(Color.BLACK);
-            item.setBounds(80, y, 170, 30);
-            orderPanel.add(item);
-
-            JLabel time = new JLabel(orderTime[i]);
-            time.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-            time.setForeground(Color.DARK_GRAY);
-            time.setBounds(255, y, 50, 30);
-            orderPanel.add(time);
-
-            JLabel state = new JLabel(orderState[i]);
-            state.setOpaque(true);
-            state.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-            state.setHorizontalAlignment(JLabel.CENTER);
-            state.setBounds(315, y + 4, 70, 22);
-            if (orderState[i].equals("제조 중")) {
-                state.setBackground(Color.ORANGE);
-                state.setForeground(Color.BLACK);
-            } else {
-                state.setBackground(Color.WHITE);
-                state.setForeground(Color.BLACK);
-            }
-            orderPanel.add(state);
-        }
-
-        JLabel remain = new JLabel("남은 주문 3건 · 약 9분");
-        remain.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        remain.setForeground(Color.DARK_GRAY);
-        remain.setBounds(15, 130, 200, 30);
-        orderPanel.add(remain);
-
-        JLabel pickup = new JLabel("14:32 픽업 예상");
-        pickup.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        pickup.setForeground(Color.BLACK);
-        pickup.setHorizontalAlignment(JLabel.RIGHT);
-        pickup.setBounds(210, 130, 175, 30);
-        orderPanel.add(pickup);
+        JLabel orderHelp = new JLabel("메뉴 표에서 고르고(Ctrl+클릭 여러 개) [주문 받기]");
+        orderHelp.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
+        orderHelp.setForeground(Color.LIGHT_GRAY);
+        orderHelp.setBounds(665, 618, 400, 20);
+        panel.add(orderHelp);
 
         addEvents();
         loadOwnerCafes(null);
@@ -438,6 +402,16 @@ public class OwnerFrame extends BaseFrame {
                 deleteMenu();
             }
         });
+        orderTakeButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                takeOrder();
+            }
+        });
+        orderDoneButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                finishOrder();
+            }
+        });
     }
 
     // 이 점주의 카페 목록을 콤보박스에 다시 넣고, select 카페(없으면 첫 카페)를 보여준다
@@ -471,8 +445,119 @@ public class OwnerFrame extends BaseFrame {
         menuAddButton.setEnabled(hasCafe);
         menuEditButton.setEnabled(hasCafe);
         menuDeleteButton.setEnabled(hasCafe);
+        orderTakeButton.setEnabled(hasCafe);
+        orderDoneButton.setEnabled(hasCafe);
         countEmptySeat();
         showMenuInfo();
+        showOrders();
+    }
+
+    // 대기 주문 목록 (앞에서 3건) + 남은 주문 수 + 픽업 예상 시각
+    void showOrders() {
+        orderPanel.removeAll();
+        if (cafe == null) {
+            orderPanel.repaint();
+            return;
+        }
+        int i = 0;
+        for (Order order : cafe.getOrders()) {
+            if (i == 3) break;
+            int y = 12 + i * 36;
+
+            JLabel no = new JLabel(order.getOrderNo());
+            no.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+            no.setForeground(Color.BLACK);
+            no.setBounds(15, y, 60, 30);
+            orderPanel.add(no);
+
+            JLabel item = new JLabel(order.getItemText());
+            item.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
+            item.setForeground(Color.BLACK);
+            item.setToolTipText(order.getItemText());
+            item.setBounds(80, y, 170, 30);
+            orderPanel.add(item);
+
+            JLabel time = new JLabel(order.getTimeText());
+            time.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+            time.setForeground(Color.DARK_GRAY);
+            time.setBounds(255, y, 50, 30);
+            orderPanel.add(time);
+
+            JLabel state = new JLabel(order.getStatus());
+            state.setOpaque(true);
+            state.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
+            state.setHorizontalAlignment(JLabel.CENTER);
+            state.setBounds(315, y + 4, 70, 22);
+            if (order.getStatus().equals(Order.MAKING)) {
+                state.setBackground(Color.ORANGE);
+            } else {
+                state.setBackground(Color.WHITE);
+            }
+            state.setForeground(Color.BLACK);
+            orderPanel.add(state);
+            i++;
+        }
+        if (i == 0) {
+            JLabel none = new JLabel("대기 중인 주문이 없어요");
+            none.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
+            none.setForeground(Color.DARK_GRAY);
+            none.setBounds(15, 12, 300, 30);
+            orderPanel.add(none);
+        }
+
+        int remainCount = cafe.showRemainingOrder();
+        String more = remainCount > 3 ? " (외 " + (remainCount - 3) + "건)" : "";
+        JLabel remain = new JLabel("남은 주문 " + remainCount + "건 · 약 " + cafe.timeWaiting().toMinutes() + "분" + more);
+        remain.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
+        remain.setForeground(Color.DARK_GRAY);
+        remain.setBounds(15, 130, 220, 30);
+        orderPanel.add(remain);
+
+        JLabel pickup = new JLabel(cafe.timePickup().format(DateTimeFormatter.ofPattern("HH:mm")) + " 픽업 예상");
+        pickup.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
+        pickup.setForeground(Color.BLACK);
+        pickup.setHorizontalAlignment(JLabel.RIGHT);
+        pickup.setBounds(210, 130, 175, 30);
+        orderPanel.add(pickup);
+
+        orderPanel.revalidate();
+        orderPanel.repaint();
+    }
+
+    // 메뉴 표에서 고른 메뉴들로 새 주문을 받는다
+    void takeOrder() {
+        int[] rows = menuTable.getSelectedRows();
+        if (rows.length == 0) {
+            SoundPlayer.play(SoundPlayer.ERROR);
+            JOptionPane.showMessageDialog(this, "주문할 메뉴를 메뉴 표에서 먼저 고르세요.\n(Ctrl 을 누르고 클릭하면 여러 개)",
+                    "주문 받기", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Vector<MenuItem> items = new Vector<MenuItem>();
+        for (int row : rows) {
+            items.add(cafe.getMenus().get(row));
+        }
+        Order order = cafe.addOrder("매장 손님", items);
+        clearMenuFields();
+        showOrders();
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.DING);
+        JOptionPane.showMessageDialog(this, order.getOrderNo() + " 주문: " + order.getItemText() + "\n"
+                + cafe.timePickup().format(DateTimeFormatter.ofPattern("HH:mm")) + " 픽업 예상",
+                "주문 받기", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // 맨 앞 주문 제조 완료
+    void finishOrder() {
+        Order done = cafe.finishOrder();
+        if (done == null) {
+            SoundPlayer.play(SoundPlayer.ERROR);
+            JOptionPane.showMessageDialog(this, "대기 중인 주문이 없어요.", "제조 완료", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        showOrders();
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.DING);
     }
 
     // [11] addSeat - 추가 버튼을 누르면 새 자리 박스를 만든다
@@ -657,6 +742,7 @@ public class OwnerFrame extends BaseFrame {
         seatPanel.showSeats();
         countEmptySeat();
         showMenuInfo();
+        showOrders();
     }
 
     public static void main(String[] args) {
