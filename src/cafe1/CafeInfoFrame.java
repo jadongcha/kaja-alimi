@@ -1,7 +1,11 @@
 package cafe1;
 
 import java.awt.*;
+import java.awt.event.*;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import javax.swing.*;
+import javax.swing.event.*;
 
 // 가게 화면의 "카페 추가" / "매장 정보" -> 이 화면
 // 점주가 매장 환경을 입력하면 카페 MBTI 유형이 자동으로 정해진다
@@ -9,7 +13,12 @@ import javax.swing.*;
 //   목적(W/R)   : 콘센트 자리 수, 와이파이, 넓은 테이블 / 소파·편한 의자
 //   인원(S/G)   : 자리 배치도의 1인석·단체석 수로 자동 계산 (직접 입력 X)
 //   분위기(M/P) : 감성 / 실속 선택
-public class CafeInfoFrame extends JFrame {
+public class CafeInfoFrame extends BaseFrame {
+
+    Owner owner;
+    Cafe cafe;               // null 이면 새 카페 등록
+    OwnerFrame ownerFrame;   // 저장 후 가게 화면을 다시 그리기 위해
+    JLabel typeNick;
 
     JTextField nameField;
     JTextField addressField;
@@ -29,11 +38,16 @@ public class CafeInfoFrame extends JFrame {
     JButton saveButton;
     JButton cancelButton;
 
-    public CafeInfoFrame() {
-        setTitle("카자 알리미 - 매장 정보");
+    public CafeInfoFrame(Owner owner, Cafe cafe, OwnerFrame ownerFrame) {
+        this.owner = owner;
+        this.cafe = cafe;
+        this.ownerFrame = ownerFrame;
+
+        setTitle(cafe == null ? "카자 알리미 - 카페 등록" : "카자 알리미 - 매장 정보");
         setSize(900, 620);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setResizable(false);
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -46,7 +60,7 @@ public class CafeInfoFrame extends JFrame {
         header.setBounds(0, 0, 900, 55);
         panel.add(header);
 
-        JLabel title = new JLabel("카페 등록 · 매장 정보");
+        JLabel title = new JLabel(cafe == null ? "새 카페 등록" : cafe.getName() + " · 매장 정보");
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
         title.setForeground(Color.WHITE);
         title.setBounds(20, 12, 400, 30);
@@ -78,7 +92,7 @@ public class CafeInfoFrame extends JFrame {
         nameLabel.setBounds(20, 15, 200, 20);
         basicBox.add(nameLabel);
 
-        nameField = new JTextField("더베이크");
+        nameField = new JTextField();
         nameField.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         nameField.setBounds(20, 37, 280, 32);
         basicBox.add(nameField);
@@ -89,7 +103,7 @@ public class CafeInfoFrame extends JFrame {
         addressLabel.setBounds(20, 82, 280, 20);
         basicBox.add(addressLabel);
 
-        addressField = new JTextField("학교 정문 앞");
+        addressField = new JTextField();
         addressField.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         addressField.setBounds(20, 104, 280, 32);
         basicBox.add(addressField);
@@ -145,13 +159,13 @@ public class CafeInfoFrame extends JFrame {
         typeText.setBounds(20, 12, 280, 20);
         typeBox.add(typeText);
 
-        typeLabel = new JLabel("default");
+        typeLabel = new JLabel("");
         typeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 40));
         typeLabel.setForeground(Color.BLACK);
         typeLabel.setBounds(20, 34, 200, 50);
         typeBox.add(typeLabel);
 
-        JLabel typeNick = new JLabel("조용한 카공 카페");
+        typeNick = new JLabel("");
         typeNick.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
         typeNick.setForeground(Color.BLACK);
         typeNick.setBounds(20, 82, 280, 20);
@@ -239,7 +253,7 @@ public class CafeInfoFrame extends JFrame {
         groupTitle.setBounds(20, 198, 450, 20);
         envBox.add(groupTitle);
 
-        seatAutoLabel = new JLabel("1인석 7 · 단체석 5  →  혼자(S)");
+        seatAutoLabel = new JLabel("");
         seatAutoLabel.setOpaque(true);
         seatAutoLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
         seatAutoLabel.setBackground(Color.WHITE);
@@ -264,18 +278,9 @@ public class CafeInfoFrame extends JFrame {
         for (int i = 0; i < moods.length; i++) {
             moods[i].setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
             moods[i].setFocusPainted(false);
+            moods[i].setBorderPainted(true);
+            moods[i].setForeground(Color.BLACK);
             moods[i].setBounds(20 + i * 235, 300, 225, 60);
-            if (moods[i].isSelected()) {
-                moods[i].setBackground(Color.GREEN);
-                moods[i].setForeground(Color.BLACK);
-                moods[i].setBorderPainted(true);
-                moods[i].setBorder(BorderFactory.createLineBorder(Color.ORANGE, 2));
-            } else {
-                moods[i].setBackground(Color.WHITE);
-                moods[i].setForeground(Color.BLACK);
-                moods[i].setBorderPainted(true);
-                moods[i].setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
-            }
             moodGroup.add(moods[i]);
             envBox.add(moods[i]);
         }
@@ -296,10 +301,172 @@ public class CafeInfoFrame extends JFrame {
         saveButton.setFocusPainted(false);
         saveButton.setBounds(525, 500, 340, 50);
         panel.add(saveButton);
+
+        fillFields();
+        addEvents();
+        updateTypePreview();
+    }
+
+    // 수정이면 지금 카페 정보로 칸을 채운다 (새 카페면 기본값)
+    private void fillFields() {
+        if (cafe == null) {
+            musicSlider.setValue(3);
+            outletSpinner.setValue(0);
+            wifiCheck.setSelected(true);
+            wideTableCheck.setSelected(false);
+            sofaCheck.setSelected(false);
+            practicalRadio.setSelected(true);
+            return;
+        }
+        nameField.setText(cafe.getName());
+        addressField.setText(cafe.getAddress());
+        openField.setText(cafe.getOpenTime());
+        closeField.setText(cafe.getCloseTime());
+        musicSlider.setValue(cafe.getMusicLevel());
+        outletSpinner.setValue(cafe.getOutletCount());
+        wifiCheck.setSelected(cafe.isWifi());
+        wideTableCheck.setSelected(cafe.isWideTable());
+        sofaCheck.setSelected(cafe.isSofa());
+        if (cafe.isEmotional()) {
+            moodRadio.setSelected(true);
+        } else {
+            practicalRadio.setSelected(true);
+        }
+    }
+
+    private void addEvents() {
+        // 값이 바뀔 때마다 카페 유형 미리보기를 다시 계산
+        ChangeListener change = new ChangeListener() {
+            public void stateChanged(ChangeEvent e) {
+                updateTypePreview();
+            }
+        };
+        musicSlider.addChangeListener(change);
+        outletSpinner.addChangeListener(change);
+        ItemListener item = new ItemListener() {
+            public void itemStateChanged(ItemEvent e) {
+                updateTypePreview();
+            }
+        };
+        wifiCheck.addItemListener(item);
+        wideTableCheck.addItemListener(item);
+        sofaCheck.addItemListener(item);
+        moodRadio.addItemListener(item);
+        practicalRadio.addItemListener(item);
+
+        saveButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                saveCafe();
+            }
+        });
+        cancelButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
+    }
+
+    // 입력한 환경을 카페에 옮겨 적는다
+    private void copyFieldsTo(Cafe target) {
+        target.setAddress(addressField.getText().trim());
+        target.setOpenTime(openField.getText().trim());
+        target.setCloseTime(closeField.getText().trim());
+        target.setMusicLevel(musicSlider.getValue());
+        target.setOutletCount((Integer) outletSpinner.getValue());
+        target.setWifi(wifiCheck.isSelected());
+        target.setWideTable(wideTableCheck.isSelected());
+        target.setSofa(sofaCheck.isSelected());
+        target.setEmotional(moodRadio.isSelected());
+    }
+
+    // 지금 입력한 값으로 카페 MBTI 유형을 미리 계산해서 보여준다
+    void updateTypePreview() {
+        Cafe preview = new Cafe("미리보기", owner.getId());
+        copyFieldsTo(preview);
+        if (cafe != null) {
+            preview.getSeats().addAll(cafe.getSeats());
+        }
+        String type = preview.getTypeText();
+        typeLabel.setText(type);
+        typeNick.setText(CafeType.getNickname(type) + "에게 맞는 카페");
+
+        // [35] calculateSeatScore - 배치도의 1인석과 단체석 수로 혼자/함께 자동 결정
+        int[] count = preview.calculateSeatScore();
+        String who = type.charAt(2) == 'S' ? "혼자(S)" : "함께(G)";
+        if (count[0] + count[1] == 0) {
+            seatAutoLabel.setText("아직 자리가 없어요 · 저장 후 배치도에서 자리를 추가하세요");
+        } else {
+            seatAutoLabel.setText("1인석 " + count[0] + " · 단체석 " + count[1] + "  →  " + who);
+        }
+
+        // 고른 분위기 버튼 강조
+        JRadioButton[] moods = {moodRadio, practicalRadio};
+        for (JRadioButton r : moods) {
+            if (r.isSelected()) {
+                r.setBackground(Color.GREEN);
+                r.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 2));
+            } else {
+                r.setBackground(Color.WHITE);
+                r.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+            }
+        }
+    }
+
+    // 저장 버튼: 새 카페면 [8] addCafeList, 수정이면 이름·환경을 바꾼다
+    void saveCafe() {
+        String name = nameField.getText().trim();
+        if (name.isEmpty()) {
+            showError("카페 이름을 입력하세요.");
+            return;
+        }
+        if (name.contains("|")) {
+            showError("카페 이름에 | 는 쓸 수 없어요.");
+            return;
+        }
+        try {
+            LocalTime open = LocalTime.parse(openField.getText().trim());
+            LocalTime close = LocalTime.parse(closeField.getText().trim());
+            if (!open.isBefore(close)) {
+                showError("문 닫는 시간이 여는 시간보다 늦어야 해요.");
+                return;
+            }
+        } catch (DateTimeParseException e) {
+            showError("영업시간은 09:00 처럼 시:분(HH:mm)으로 입력하세요.");
+            return;
+        }
+
+        Cafe target;
+        if (cafe == null) {
+            target = new Cafe(name, owner.getId());
+            if (!CafeApp.cafes.addCafeList(target)) {
+                showError("같은 이름의 카페가 이미 있어요.");
+                return;
+            }
+        } else {
+            target = cafe;
+            if (!CafeApp.cafes.renameCafe(target, name)) {
+                showError("같은 이름의 카페가 이미 있어요.");
+                return;
+            }
+        }
+        copyFieldsTo(target);
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.DING);
+        if (ownerFrame != null) {
+            ownerFrame.loadOwnerCafes(target);
+        }
+        dispose();
+    }
+
+    private void showError(String message) {
+        SoundPlayer.play(SoundPlayer.ERROR);
+        JOptionPane.showMessageDialog(this, message, "매장 정보", JOptionPane.WARNING_MESSAGE);
     }
 
     public static void main(String[] args) {
-        CafeInfoFrame frame = new CafeInfoFrame();
+        CafeApp.init();
+        Owner owner = (Owner) CafeApp.users.findById("bake_owner");
+        CafeInfoFrame frame = new CafeInfoFrame(owner, CafeApp.cafes.loadCafeList(owner.getId()).get(0), null);
         frame.setVisible(true);
     }
 }
