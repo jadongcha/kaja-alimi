@@ -12,6 +12,11 @@ public class CustomerFrame extends JFrame {
     JLabel emptyCountLabel;
     JLabel pickupLabel;
 
+    // 카페 목록에서 고른 카페로 화면 열기 (자리·메뉴·주문 표시는 다음 브랜치에서 연결)
+    public CustomerFrame(Customer customer, Cafe cafe) {
+        this();
+    }
+
     public CustomerFrame() {
         setTitle("카자 알리미 - 손님");
         setSize(1000, 660);

@@ -1,17 +1,25 @@
 package cafe1;
 
 import java.awt.*;
+import java.awt.event.*;
+import java.time.Duration;
+import java.util.Vector;
 import javax.swing.*;
 
 // 사용자 로그인 -> [이 화면] -> 카페 고르면 CustomerFrame
 // 왼쪽: 카페 MBTI (검사 시작 / 지난 결과) + 정렬·필터
 // 오른쪽: 등록된 카페 목록 (빈자리, 대기시간, 유형 일치)
-public class CafeListFrame extends JFrame {
+public class CafeListFrame extends BaseFrame {
+
+    Customer customer;
 
     JLabel welcomeLabel;
     JButton logoutButton;
 
+    JLabel myTypeText;
     JLabel myTypeLabel;
+    JLabel nickname;
+    JLabel mbtiDesc;
     JButton mbtiStartButton;
     JButton mbtiResultButton;
 
@@ -20,19 +28,18 @@ public class CafeListFrame extends JFrame {
     JCheckBox emptyOnlyCheck;
     JCheckBox myTypeOnlyCheck;
 
+    JLabel listTitle;
     JPanel listPanel;
-    JButton[] goButtons;
+    JScrollPane listScroll;
 
-    // 로그인한 계정으로 화면 열기 (기능은 다음 브랜치에서 연결)
     public CafeListFrame(Customer customer) {
-        this();
-    }
+        this.customer = customer;
 
-    public CafeListFrame() {
         setTitle("카자 알리미 - 카페 목록");
         setSize(1000, 660);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -46,13 +53,14 @@ public class CafeListFrame extends JFrame {
         header.setBounds(0, 0, 1000, 55);
         panel.add(header);
 
-        JLabel title = new JLabel("카자 알리미");
+        JLabel title = new JLabel("카자 알리미", CafeApp.icon("logo.png"), JLabel.LEFT);
+        title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
         title.setForeground(Color.WHITE);
-        title.setBounds(20, 12, 300, 30);
+        title.setBounds(15, 5, 300, 45);
         header.add(title);
 
-        welcomeLabel = new JLabel("minseo 님, 어디로 가볼까요?");
+        welcomeLabel = new JLabel(customer.getName() + " 님, 어디로 가볼까요?");
         welcomeLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         welcomeLabel.setForeground(Color.WHITE);
         welcomeLabel.setHorizontalAlignment(JLabel.RIGHT);
@@ -87,33 +95,32 @@ public class CafeListFrame extends JFrame {
         mbtiBox.setBounds(20, 98, 300, 250);
         panel.add(mbtiBox);
 
-        JLabel myTypeText = new JLabel("나의 카페 유형 (11/20 검사)");
+        myTypeText = new JLabel("나의 카페 유형");
         myTypeText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         myTypeText.setForeground(Color.DARK_GRAY);
         myTypeText.setBounds(20, 15, 260, 20);
         mbtiBox.add(myTypeText);
 
-        // 검사 결과를 저장해 두고 다음 로그인 때 보여줌 (기획 36번)
-        // 검사한 적이 없으면 "아직 검사 전이에요" 로 바꿔서 보여주면 됨
-        myTypeLabel = new JLabel("default");
+        myTypeLabel = new JLabel("");
         myTypeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 38));
         myTypeLabel.setForeground(Color.BLACK);
-        myTypeLabel.setBounds(20, 35, 200, 48);
+        myTypeLabel.setBounds(20, 35, 260, 48);
         mbtiBox.add(myTypeLabel);
 
-        JLabel nickname = new JLabel("default");
+        nickname = new JLabel("");
         nickname.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
         nickname.setForeground(Color.BLACK);
-        nickname.setBounds(20, 85, 200, 22);
+        nickname.setBounds(20, 85, 260, 22);
         mbtiBox.add(nickname);
 
-        JLabel mbtiDesc = new JLabel("<html>몇 가지 질문에 답하면 나에게 맞는<br>카페 유형을 알려드려요.</html>");
+        mbtiDesc = new JLabel("<html>몇 가지 질문에 답하면 나에게 맞는<br>카페 유형을 알려드려요.</html>");
         mbtiDesc.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         mbtiDesc.setForeground(Color.DARK_GRAY);
         mbtiDesc.setBounds(20, 110, 260, 36);
         mbtiBox.add(mbtiDesc);
 
-        mbtiStartButton = new JButton("카페 MBTI 검사하기");
+        // 이미지: 전구 아이콘
+        mbtiStartButton = new JButton("카페 MBTI 검사하기", CafeApp.icon("mbti.png"));
         mbtiStartButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
         mbtiStartButton.setBackground(Color.ORANGE);
         mbtiStartButton.setForeground(Color.BLACK);
@@ -171,7 +178,6 @@ public class CafeListFrame extends JFrame {
         emptyOnlyCheck.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         emptyOnlyCheck.setForeground(Color.BLACK);
         emptyOnlyCheck.setBackground(Color.LIGHT_GRAY);
-        emptyOnlyCheck.setSelected(true);
         emptyOnlyCheck.setBounds(16, 134, 260, 24);
         filterBox.add(emptyOnlyCheck);
 
@@ -183,119 +189,243 @@ public class CafeListFrame extends JFrame {
         filterBox.add(myTypeOnlyCheck);
 
         // ===== 오른쪽: 카페 목록 =====
-        String[] cafeNames = {"더베이크", "북카페 쉼표", "카페 오늘", "모퉁이 로스터리"};
-        String[] cafeTypes = {"default", "default", "default", "default"};
-        int[] match = {4, 3, 3, 0};
-        String[] waitInfos = {
-            "앞에 2건 · 대기 약 6분 · 14:26 픽업",
-            "앞에 1건 · 대기 약 4분 · 14:24 픽업",
-            "앞에 4건 · 대기 약 12분 · 14:32 픽업",
-            "앞에 0건 · 바로 픽업 가능"
-        };
-        int[] emptySeats = {5, 3, 1, 0};
-        int[] allSeats = {12, 10, 8, 14};
-
-        JLabel listTitle = new JLabel("카페 목록 · " + cafeNames.length + "곳");
+        listTitle = new JLabel("카페 목록");
         listTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
         listTitle.setForeground(Color.WHITE);
-        listTitle.setBounds(345, 70, 300, 25);
+        listTitle.setBounds(345, 70, 400, 25);
         panel.add(listTitle);
 
         // 카페가 많아지면 스크롤되도록 JScrollPane 안에 넣음
         listPanel = new JPanel();
         listPanel.setLayout(null);
         listPanel.setBackground(Color.LIGHT_GRAY);
-        listPanel.setPreferredSize(new Dimension(590, 15 + cafeNames.length * 118));
 
-        JScrollPane listScroll = new JScrollPane(listPanel);
+        listScroll = new JScrollPane(listPanel);
         listScroll.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
         listScroll.getVerticalScrollBar().setUnitIncrement(16);
         listScroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         listScroll.setBounds(345, 98, 620, 490);
         panel.add(listScroll);
 
-        goButtons = new JButton[cafeNames.length];
-
-        for (int i = 0; i < cafeNames.length; i++) {
-            boolean full = emptySeats[i] == 0;
-
-            JPanel card = new JPanel();
-            card.setLayout(null);
-            card.setBackground(Color.WHITE);
-            card.setBounds(12, 12 + i * 118, 565, 106);
-            if (i == 0) {
-                card.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 3)); // 제일 잘 맞는 카페
-            } else {
-                card.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        // ===== 이벤트 =====
+        logoutButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                logout();
             }
-            listPanel.add(card);
+        });
+        // 글자를 칠 때마다 바로 검색
+        searchField.addKeyListener(new KeyAdapter() {
+            public void keyReleased(KeyEvent e) {
+                loadCafeList();
+            }
+        });
+        sortBox.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                loadCafeList();
+            }
+        });
+        ItemListener filterListener = new ItemListener() {
+            public void itemStateChanged(ItemEvent e) {
+                loadCafeList();
+            }
+        };
+        emptyOnlyCheck.addItemListener(filterListener);
+        myTypeOnlyCheck.addItemListener(filterListener);
 
-            JLabel name = new JLabel(cafeNames[i]);
+        showMyType();
+        loadCafeList();
+    }
+
+    // 저장해 둔 카페 MBTI 결과를 왼쪽 위에 보여준다 (검사 전이면 안내 문구)
+    void showMyType() {
+        CafeType type = customer.getMyType();
+        if (type == null) {
+            myTypeText.setText("나의 카페 유형");
+            myTypeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+            myTypeLabel.setText("아직 검사 전이에요");
+            nickname.setText("");
+            mbtiDesc.setText("<html>몇 가지 질문에 답하면 나에게 맞는<br>카페 유형을 알려드려요.</html>");
+            mbtiResultButton.setEnabled(false);
+            myTypeOnlyCheck.setEnabled(false);
+            myTypeOnlyCheck.setSelected(false);
+        } else {
+            String typeText = type.decideUserType();
+            myTypeText.setText("나의 카페 유형 (" + customer.getTestDate() + " 검사)");
+            myTypeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 38));
+            myTypeLabel.setText(typeText);
+            nickname.setText(CafeType.getNickname(typeText));
+            mbtiDesc.setText("<html>" + CafeType.getDescription(typeText) + "</html>");
+            mbtiResultButton.setEnabled(true);
+            myTypeOnlyCheck.setEnabled(true);
+        }
+    }
+
+    // [7] loadCafeList - 등록된 카페 목록을 불러와 검색·필터·정렬한 뒤 카드로 보여준다
+    void loadCafeList() {
+        Vector<Cafe> cafes = CafeApp.cafes.loadCafeList();
+        final String myType = customer.getMyType() == null ? null : customer.getMyType().decideUserType();
+        String keyword = searchField.getText().trim();
+
+        // 검색어와 체크박스로 거르기
+        Vector<Cafe> result = new Vector<Cafe>();
+        for (Cafe cafe : cafes) {
+            if (!keyword.isEmpty() && !cafe.getName().contains(keyword)) continue;
+            if (emptyOnlyCheck.isSelected() && cafe.countEmptySeat() == 0) continue;
+            if (myTypeOnlyCheck.isSelected() && myType != null
+                    && CafeType.countMatch(myType, cafe.getTypeText()) < 3) continue;
+            result.add(cafe);
+        }
+
+        // 정렬 (수업 시간에 배운 람다식 사용)
+        int sort = sortBox.getSelectedIndex();
+        if (sort == 0 && myType != null) {
+            // 일치하는 글자가 많은 순, 같으면 빈자리 많은 순
+            result.sort((a, b) -> {
+                int diff = CafeType.countMatch(myType, b.getTypeText()) - CafeType.countMatch(myType, a.getTypeText());
+                if (diff != 0) return diff;
+                return b.countEmptySeat() - a.countEmptySeat();
+            });
+        } else if (sort == 2) {
+            result.sort((a, b) -> a.timeWaiting().compareTo(b.timeWaiting()));
+        } else {
+            result.sort((a, b) -> b.countEmptySeat() - a.countEmptySeat());
+        }
+
+        // 카드 다시 그리기
+        listPanel.removeAll();
+        for (int i = 0; i < result.size(); i++) {
+            CafeCardPanel card = new CafeCardPanel(result.get(i), myType);
+            card.setBounds(12, 12 + i * 118, 565, 106);
+            listPanel.add(card);
+        }
+        if (result.isEmpty()) {
+            JLabel none = new JLabel("조건에 맞는 카페가 없어요", JLabel.CENTER);
+            none.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
+            none.setForeground(Color.DARK_GRAY);
+            none.setBounds(12, 40, 565, 30);
+            listPanel.add(none);
+        }
+        listTitle.setText("카페 목록 · " + result.size() + "곳");
+        listPanel.setPreferredSize(new Dimension(590, 15 + Math.max(1, result.size()) * 118));
+        listPanel.revalidate();
+        listPanel.repaint();
+    }
+
+    // [10] showCafeInfo - 카페를 고르면 그 카페의 자리, 메뉴, 주문을 보여주는 손님 화면을 연다
+    void showCafeInfo(Cafe cafe) {
+        dispose();
+        new CustomerFrame(customer, cafe).setVisible(true);
+    }
+
+    // [27] 새로고침 (나중에 스레드에서 부를 예정)
+    public void refreshScreen() {
+        loadCafeList();
+    }
+
+    // ===== 카페 카드 한 장 (패널 클래스) =====
+    class CafeCardPanel extends JPanel {
+
+        public CafeCardPanel(final Cafe cafe, String myType) {
+            setLayout(null);
+            setBackground(Color.WHITE);
+
+            String cafeType = cafe.getTypeText();
+            int match = myType == null ? -1 : CafeType.countMatch(myType, cafeType);
+            int empty = cafe.countEmptySeat();
+            int all = cafe.getSeats().size();
+            boolean full = empty == 0;
+
+            if (match == 4) {
+                setBorder(BorderFactory.createLineBorder(Color.ORANGE, 3)); // 내 유형과 똑같은 카페
+            } else {
+                setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+            }
+
+            // 이미지: 카페 아이콘
+            JLabel icon = new JLabel(CafeApp.icon("cafe.png"));
+            icon.setBounds(12, 10, 48, 48);
+            add(icon);
+
+            JLabel name = new JLabel(cafe.getName());
             name.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 16));
             name.setForeground(Color.BLACK);
-            name.setBounds(18, 10, 200, 25);
-            card.add(name);
+            name.setBounds(70, 10, 190, 25);
+            add(name);
 
-            JLabel type = new JLabel(cafeTypes[i] + " · 일치 " + match[i] + "/4");
+            JLabel type = new JLabel(match < 0 ? cafeType : cafeType + " · 일치 " + match + "/4");
             type.setOpaque(true);
             type.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
             type.setHorizontalAlignment(JLabel.CENTER);
-            type.setBounds(220, 12, 130, 22);
-            if (match[i] == 4) {
+            type.setBounds(270, 12, 140, 22);
+            if (match == 4) {
                 type.setBackground(Color.ORANGE);
-                type.setForeground(Color.BLACK);
-            } else if (match[i] >= 3) {
+            } else if (match >= 3) {
                 type.setBackground(Color.GREEN);
-                type.setForeground(Color.BLACK);
             } else {
-                type.setBackground(Color.WHITE);
-                type.setForeground(Color.BLACK);
+                type.setBackground(Color.LIGHT_GRAY);
             }
-            card.add(type);
+            type.setForeground(Color.BLACK);
+            add(type);
 
-            JLabel info = new JLabel(waitInfos[i]);
+            Duration wait = cafe.timeWaiting();
+            String waitText;
+            if (cafe.showRemainingOrder() == 0) {
+                waitText = "앞에 0건 · 바로 픽업 가능";
+            } else {
+                waitText = "앞에 " + cafe.showRemainingOrder() + "건 · 대기 약 " + wait.toMinutes() + "분 · "
+                        + cafe.timePickup().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")) + " 픽업";
+            }
+            JLabel info = new JLabel(waitText);
             info.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
             info.setForeground(Color.DARK_GRAY);
-            info.setBounds(18, 40, 400, 20);
-            card.add(info);
+            info.setBounds(70, 38, 340, 20);
+            add(info);
 
             JLabel seatText = new JLabel("빈자리");
             seatText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
             seatText.setForeground(Color.DARK_GRAY);
             seatText.setBounds(18, 72, 50, 20);
-            card.add(seatText);
+            add(seatText);
 
-            JProgressBar seatBar = new JProgressBar(0, allSeats[i]);
-            seatBar.setValue(emptySeats[i]);
+            JProgressBar seatBar = new JProgressBar(0, Math.max(1, all));
+            seatBar.setValue(empty);
             seatBar.setForeground(Color.ORANGE);
             seatBar.setBackground(Color.WHITE);
             seatBar.setBorder(BorderFactory.createLineBorder(Color.GRAY));
             seatBar.setBounds(70, 76, 260, 12);
-            card.add(seatBar);
+            add(seatBar);
 
-            JLabel seatCount = new JLabel(full ? "만석" : emptySeats[i] + " / " + allSeats[i]);
+            JLabel seatCount = new JLabel(full ? "만석" : empty + " / " + all);
             seatCount.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
             seatCount.setForeground(full ? Color.RED : Color.BLACK);
             seatCount.setBounds(340, 70, 70, 22);
-            card.add(seatCount);
+            add(seatCount);
 
-            goButtons[i] = new JButton("보러 가기");
-            goButtons[i].setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-            goButtons[i].setFocusPainted(false);
-            goButtons[i].setBounds(428, 30, 120, 46);
+            JButton goButton = new JButton("보러 가기");
+            goButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
+            goButton.setFocusPainted(false);
+            goButton.setBounds(428, 30, 120, 46);
             if (full) {
-                goButtons[i].setBackground(Color.LIGHT_GRAY);
-                goButtons[i].setForeground(Color.DARK_GRAY);
+                goButton.setBackground(Color.LIGHT_GRAY);
+                goButton.setForeground(Color.DARK_GRAY);
             } else {
-                goButtons[i].setBackground(Color.ORANGE);
-                goButtons[i].setForeground(Color.BLACK);
+                goButton.setBackground(Color.ORANGE);
+                goButton.setForeground(Color.BLACK);
             }
-            card.add(goButtons[i]);
+            add(goButton);
+
+            goButton.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    showCafeInfo(cafe);
+                }
+            });
         }
     }
 
     public static void main(String[] args) {
-        CafeListFrame frame = new CafeListFrame();
+        CafeApp.init();
+        Customer sample = (Customer) CafeApp.users.findById("minseo");
+        CafeListFrame frame = new CafeListFrame(sample);
         frame.setVisible(true);
     }
 }
