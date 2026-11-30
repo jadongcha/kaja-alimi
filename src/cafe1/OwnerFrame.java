@@ -1,10 +1,19 @@
 package cafe1;
 
 import java.awt.*;
+import java.awt.event.*;
+import java.util.Vector;
 import javax.swing.*;
-public class OwnerFrame extends JFrame {
+import javax.swing.table.DefaultTableModel;
 
-    JComboBox<String> cafeBox;
+// 가게(점주) 화면: 자리 배치 편집, 메뉴 관리, 대기 주문 처리
+public class OwnerFrame extends BaseFrame {
+
+    Owner owner;
+    Cafe cafe;             // 지금 보고 있는 카페 (없으면 null)
+
+    JLabel title;
+    JComboBox<Cafe> cafeBox;
     JButton addCafeButton;
     JButton deleteCafeButton;
     JButton cafeInfoButton;
@@ -14,7 +23,8 @@ public class OwnerFrame extends JFrame {
     JButton addSeatButton;
     JButton deleteSeatButton;
     JButton saveSeatButton;
-    JPanel seatPanel;
+    SeatLayoutPanel seatPanel;
+    JLabel emptyCount;
 
     JTable menuTable;
     JTextField menuNameField;
@@ -26,16 +36,14 @@ public class OwnerFrame extends JFrame {
 
     JButton orderDoneButton;
 
-    // 로그인한 계정으로 화면 열기 (기능은 다음 브랜치에서 연결)
     public OwnerFrame(Owner owner) {
-        this();
-    }
+        this.owner = owner;
 
-    public OwnerFrame() {
         setTitle("카자 알리미 - 가게");
         setSize(1100, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -49,10 +57,11 @@ public class OwnerFrame extends JFrame {
         header.setBounds(0, 0, 1100, 55);
         panel.add(header);
 
-        JLabel title = new JLabel("더베이크 · 가게 관리");
+        title = new JLabel("가게 관리", CafeApp.icon("logo.png"), JLabel.LEFT);
+        title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
         title.setForeground(Color.WHITE);
-        title.setBounds(20, 12, 300, 30);
+        title.setBounds(15, 5, 420, 45);
         header.add(title);
 
         // 매장 정보 (음악 크기, 콘센트 등 카페 MBTI용 환경) -> CafeInfoFrame
@@ -70,8 +79,8 @@ public class OwnerFrame extends JFrame {
         cafeLabel.setBounds(565, 15, 40, 25);
         header.add(cafeLabel);
 
-        String[] cafes = {"더베이크", "북카페 쉼표", "카페 오늘"};
-        cafeBox = new JComboBox<String>(cafes);
+        // 이 점주의 카페만 콤보박스에 넣는다 (Vector 사용)
+        cafeBox = new JComboBox<Cafe>(new Vector<Cafe>());
         cafeBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         cafeBox.setBackground(Color.LIGHT_GRAY);
         cafeBox.setBounds(600, 13, 140, 30);
@@ -114,7 +123,7 @@ public class OwnerFrame extends JFrame {
         seatTitle.setBounds(20, 70, 200, 25);
         panel.add(seatTitle);
 
-        String[] seatTypes = {"1인석", "테이블(2~4인)", "소파석"};
+        String[] seatTypes = {"1인석", "2인 테이블", "4인 테이블", "소파석"};
         seatTypeBox = new JComboBox<String>(seatTypes);
         seatTypeBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         seatTypeBox.setBackground(Color.LIGHT_GRAY);
@@ -145,71 +154,22 @@ public class OwnerFrame extends JFrame {
         saveSeatButton.setBounds(530, 100, 110, 32);
         panel.add(saveSeatButton);
 
-        seatPanel = new JPanel();
-        seatPanel.setLayout(null);
-        seatPanel.setBackground(Color.LIGHT_GRAY);
-        seatPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
-        seatPanel.setBounds(20, 142, 620, 440);
+        // 배치도 패널 (끌어서 옮기기 가능)
+        seatPanel = new SeatLayoutPanel(true, new SeatListener() {
+            public void seatClicked(Seat seat) {
+                // 클릭하면 선택만 된다 (삭제할 자리 고르기)
+            }
+
+            public void seatDoubleClicked(Seat seat) {
+                changeSeatState(seat);
+            }
+
+            public void seatMoved(Seat seat) {
+                SoundPlayer.play(SoundPlayer.CLICK);
+            }
+        });
+        seatPanel.setBounds(20, 142, SeatLayoutPanel.WIDTH, SeatLayoutPanel.HEIGHT);
         panel.add(seatPanel);
-
-        JLabel window = new JLabel();
-        window.setOpaque(true);
-        window.setBackground(Color.GREEN);
-        window.setBounds(30, 2, 270, 6);
-        seatPanel.add(window);
-
-        JLabel windowText = new JLabel("창가");
-        windowText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        windowText.setForeground(Color.DARK_GRAY);
-        windowText.setBounds(30, 10, 50, 20);
-        seatPanel.add(windowText);
-
-        String[] seatNames = {"1인석", "1인석", "1인석", "4인 테이블", "4인 테이블", "4인 테이블", "2인 테이블", "소파석"};
-        int[][] seatPos = {
-            {30, 40, 80, 60},
-            {125, 40, 80, 60},
-            {220, 40, 80, 60},
-            {30, 140, 170, 100},
-            {225, 140, 170, 100},
-            {30, 270, 170, 100},
-            {225, 270, 170, 100},
-            {440, 40, 140, 330}
-        };
-        boolean[] used = {true, false, true, false, true, true, false, false};
-
-        for (int i = 0; i < seatNames.length; i++) {
-            JButton seat = new JButton(seatNames[i]);
-            seat.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-            seat.setFocusPainted(false);
-            seat.setBounds(seatPos[i][0], seatPos[i][1], seatPos[i][2], seatPos[i][3]);
-            if (used[i]) {
-                seat.setBackground(Color.GRAY);
-                seat.setForeground(Color.WHITE);
-                seat.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-            } else {
-                seat.setBackground(Color.GREEN);
-                seat.setForeground(Color.BLACK);
-                seat.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 2));
-            }
-            // 선택된 자리 표시 (예시로 4번째 자리)
-            if (i == 3) {
-                seat.setBorder(BorderFactory.createLineBorder(Color.BLACK, 4));
-            }
-            seatPanel.add(seat);
-        }
-
-        JLabel doorText = new JLabel("입구");
-        doorText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        doorText.setForeground(Color.DARK_GRAY);
-        doorText.setHorizontalAlignment(JLabel.CENTER);
-        doorText.setBounds(510, 408, 80, 20);
-        seatPanel.add(doorText);
-
-        JLabel door = new JLabel();
-        door.setOpaque(true);
-        door.setBackground(Color.ORANGE);
-        door.setBounds(510, 432, 80, 6);
-        seatPanel.add(door);
 
         JLabel usedBox = new JLabel();
         usedBox.setOpaque(true);
@@ -227,7 +187,7 @@ public class OwnerFrame extends JFrame {
         JLabel emptyBox = new JLabel();
         emptyBox.setOpaque(true);
         emptyBox.setBackground(Color.GREEN);
-        emptyBox.setBorder(BorderFactory.createLineBorder(Color.ORANGE));
+        emptyBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         emptyBox.setBounds(112, 597, 16, 16);
         panel.add(emptyBox);
 
@@ -237,13 +197,13 @@ public class OwnerFrame extends JFrame {
         emptyText.setBounds(134, 594, 60, 22);
         panel.add(emptyText);
 
-        JLabel help = new JLabel("끌어서 옮기기 · 클릭하면 사용 중/빈자리 전환");
+        JLabel help = new JLabel("끌어서 옮기기 · 클릭 선택 · 더블클릭 사용 중/빈자리 전환");
         help.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
         help.setForeground(Color.LIGHT_GRAY);
-        help.setBounds(200, 594, 300, 22);
+        help.setBounds(200, 594, 310, 22);
         panel.add(help);
 
-        JLabel emptyCount = new JLabel("빈자리 4 / 8");
+        emptyCount = new JLabel("빈자리 0 / 0");
         emptyCount.setOpaque(true);
         emptyCount.setBackground(Color.ORANGE);
         emptyCount.setForeground(Color.BLACK);
@@ -416,10 +376,152 @@ public class OwnerFrame extends JFrame {
         pickup.setHorizontalAlignment(JLabel.RIGHT);
         pickup.setBounds(210, 130, 175, 30);
         orderPanel.add(pickup);
+
+        addEvents();
+        loadOwnerCafes(null);
+    }
+
+    // 버튼 이벤트 연결
+    private void addEvents() {
+        logoutButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                logout();
+            }
+        });
+        cafeBox.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Cafe selected = (Cafe) cafeBox.getSelectedItem();
+                if (selected != null && selected != cafe) {
+                    showCafeInfo(selected);
+                }
+            }
+        });
+        addSeatButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                addSeat();
+            }
+        });
+        deleteSeatButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                deleteSeat();
+            }
+        });
+        saveSeatButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                saveSeat();
+            }
+        });
+    }
+
+    // 이 점주의 카페 목록을 콤보박스에 다시 넣고, select 카페(없으면 첫 카페)를 보여준다
+    void loadOwnerCafes(Cafe select) {
+        Vector<Cafe> myCafes = CafeApp.cafes.loadCafeList(owner.getId());
+        cafeBox.removeAllItems();
+        for (Cafe c : myCafes) {
+            cafeBox.addItem(c);
+        }
+        cafe = null;
+        if (myCafes.isEmpty()) {
+            showCafeInfo(null);
+        } else {
+            Cafe target = (select != null && myCafes.contains(select)) ? select : myCafes.get(0);
+            cafeBox.setSelectedItem(target);
+            showCafeInfo(target);
+        }
+    }
+
+    // [10] showCafeInfo - 고른 카페의 자리, 메뉴, 주문을 보여준다
+    void showCafeInfo(Cafe selected) {
+        cafe = selected;
+        boolean hasCafe = cafe != null;
+        title.setText(hasCafe ? cafe.getName() + " · 가게 관리" : owner.getName() + " · 가게 관리");
+        seatPanel.setCafe(cafe);
+        addSeatButton.setEnabled(hasCafe);
+        deleteSeatButton.setEnabled(hasCafe);
+        saveSeatButton.setEnabled(hasCafe);
+        cafeInfoButton.setEnabled(hasCafe);
+        deleteCafeButton.setEnabled(hasCafe);
+        countEmptySeat();
+    }
+
+    // [11] addSeat - 추가 버튼을 누르면 새 자리 박스를 만든다
+    void addSeat() {
+        Seat seat;
+        switch (seatTypeBox.getSelectedIndex()) {
+            case 0: seat = new SingleSeat(0, 0); break;
+            case 1: seat = new TableSeat(0, 0, 2); break;
+            case 2: seat = new TableSeat(0, 0, 4); break;
+            default: seat = new SofaSeat(0, 0); break;
+        }
+        Point spot = seatPanel.findEmptySpot(seat);
+        if (spot == null) {
+            SoundPlayer.play(SoundPlayer.ERROR);
+            JOptionPane.showMessageDialog(this, "배치도에 빈 공간이 없어요.\n다른 자리를 옮기거나 지운 뒤 추가해 주세요.",
+                    "자리 추가", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        seat.setLocation(spot.x, spot.y);
+        cafe.getSeats().add(seat);
+        seatPanel.showSeats();
+        countEmptySeat();
+        SoundPlayer.play(SoundPlayer.CLICK);
+    }
+
+    // [15] deleteSeat - 선택한 자리를 삭제한다. 사용 중인 자리는 삭제할 수 없다
+    void deleteSeat() {
+        Seat seat = seatPanel.getSelected();
+        if (seat == null) {
+            JOptionPane.showMessageDialog(this, "삭제할 자리를 먼저 클릭해 주세요.", "자리 삭제",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        try {
+            if (seat.isOccupied()) {
+                throw new SeatOccupiedException("사용 중인 자리는 삭제할 수 없어요.\n더블클릭해서 빈자리로 바꾼 뒤 삭제해 주세요.");
+            }
+            cafe.getSeats().remove(seat);
+            seatPanel.setCafe(cafe);
+            countEmptySeat();
+            SoundPlayer.play(SoundPlayer.CLICK);
+        } catch (SeatOccupiedException e) {
+            SoundPlayer.play(SoundPlayer.ERROR);
+            JOptionPane.showMessageDialog(this, e.getMessage(), "자리 삭제", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    // [16] saveSeat - 저장 버튼을 누르면 자리 배치를 저장한다
+    void saveSeat() {
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.DING);
+        JOptionPane.showMessageDialog(this, "자리 배치를 저장했어요.", "배치 저장", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // [17] changeSeatState - 자리를 (더블)클릭하면 사용 중 / 비어 있음을 바꾼다
+    void changeSeatState(Seat seat) {
+        seat.setOccupied(!seat.isOccupied());
+        seatPanel.refreshBorders();
+        countEmptySeat();
+        SoundPlayer.play(SoundPlayer.CLICK);
+    }
+
+    // [18] countEmptySeat - 빈자리 수를 세어 보여준다
+    void countEmptySeat() {
+        if (cafe == null) {
+            emptyCount.setText("빈자리 0 / 0");
+        } else {
+            emptyCount.setText("빈자리 " + cafe.countEmptySeat() + " / " + cafe.getSeats().size());
+        }
+    }
+
+    // [27] 새로고침 (나중에 스레드에서 부를 예정)
+    public void refreshScreen() {
+        seatPanel.showSeats();
+        countEmptySeat();
     }
 
     public static void main(String[] args) {
-        OwnerFrame frame = new OwnerFrame();
+        CafeApp.init();
+        OwnerFrame frame = new OwnerFrame((Owner) CafeApp.users.findById("bake_owner"));
         frame.setVisible(true);
     }
 }
