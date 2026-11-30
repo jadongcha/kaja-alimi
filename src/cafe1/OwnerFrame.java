@@ -36,7 +36,6 @@ public class OwnerFrame extends BaseFrame {
     JButton menuEditButton;
     JButton menuDeleteButton;
 
-    JButton orderTakeButton;
     JButton orderDoneButton;
     JPanel orderPanel;
 
@@ -240,7 +239,7 @@ public class OwnerFrame extends BaseFrame {
         menuTable = new JTable(menuModel);
         menuTable.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         menuTable.setRowHeight(24);
-        menuTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        menuTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         menuTable.setSelectionBackground(CafeColor.LEAF_LIGHT);
         menuTable.setSelectionForeground(CafeColor.TEXT);
         menuTable.getTableHeader().setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
@@ -312,15 +311,6 @@ public class OwnerFrame extends BaseFrame {
         orderTitle.setBounds(665, 412, 200, 25);
         panel.add(orderTitle);
 
-        // 메뉴 표에서 고른 메뉴(Ctrl+클릭으로 여러 개)로 새 주문을 받는다
-        orderTakeButton = new JButton("주문 받기");
-        orderTakeButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        orderTakeButton.setBackground(CafeColor.LIGHT_WOOD);
-        orderTakeButton.setForeground(CafeColor.TEXT);
-        orderTakeButton.setFocusPainted(false);
-        orderTakeButton.setBounds(855, 408, 100, 28);
-        panel.add(orderTakeButton);
-
         // 맨 앞 주문(제조 중)을 완료로 바꾸고 다음 주문을 제조 중으로
         orderDoneButton = new JButton("제조 완료");
         orderDoneButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
@@ -336,12 +326,6 @@ public class OwnerFrame extends BaseFrame {
         orderPanel.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         orderPanel.setBounds(665, 440, 400, 175);
         panel.add(orderPanel);
-
-        JLabel orderHelp = new JLabel("메뉴 표에서 고르고(Ctrl+클릭 여러 개) [주문 받기]");
-        orderHelp.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        orderHelp.setForeground(CafeColor.LIGHT_WOOD);
-        orderHelp.setBounds(665, 618, 400, 20);
-        panel.add(orderHelp);
 
         addEvents();
         loadOwnerCafes(null);
@@ -417,11 +401,6 @@ public class OwnerFrame extends BaseFrame {
                 deleteMenu();
             }
         });
-        orderTakeButton.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                takeOrder();
-            }
-        });
         orderDoneButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 finishOrder();
@@ -460,7 +439,6 @@ public class OwnerFrame extends BaseFrame {
         menuAddButton.setEnabled(hasCafe);
         menuEditButton.setEnabled(hasCafe);
         menuDeleteButton.setEnabled(hasCafe);
-        orderTakeButton.setEnabled(hasCafe);
         orderDoneButton.setEnabled(hasCafe);
         countEmptySeat();
         showMenuInfo();
@@ -537,29 +515,6 @@ public class OwnerFrame extends BaseFrame {
 
         orderPanel.revalidate();
         orderPanel.repaint();
-    }
-
-    // 메뉴 표에서 고른 메뉴들로 새 주문을 받는다
-    void takeOrder() {
-        int[] rows = menuTable.getSelectedRows();
-        if (rows.length == 0) {
-            SoundPlayer.play(SoundPlayer.ERROR);
-            JOptionPane.showMessageDialog(this, "주문할 메뉴를 메뉴 표에서 먼저 고르세요.\n(Ctrl 을 누르고 클릭하면 여러 개)",
-                    "주문 받기", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        Vector<MenuItem> items = new Vector<MenuItem>();
-        for (int row : rows) {
-            items.add(cafe.getMenus().get(row));
-        }
-        Order order = cafe.addOrder("매장 손님", items);
-        clearMenuFields();
-        showOrders();
-        CafeApp.save();
-        SoundPlayer.play(SoundPlayer.DING);
-        JOptionPane.showMessageDialog(this, order.getOrderNo() + " 주문: " + order.getItemText() + "\n"
-                + cafe.timePickup().format(DateTimeFormatter.ofPattern("HH:mm")) + " 픽업 예상",
-                "주문 받기", JOptionPane.INFORMATION_MESSAGE);
     }
 
     // 맨 앞 주문 제조 완료
