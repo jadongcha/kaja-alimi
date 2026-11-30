@@ -16,6 +16,7 @@ public class CustomerFrame extends BaseFrame {
     JButton mbtiButton;
     JButton logoutButton;
     SeatLayoutPanel seatPanel;
+    JPanel menuPanel;
     JLabel emptyCountLabel;
     JLabel pickupLabel;
 
@@ -153,29 +154,16 @@ public class CustomerFrame extends BaseFrame {
         menuTitle.setBounds(665, 70, 200, 25);
         panel.add(menuTitle);
 
-        JPanel menuPanel = new JPanel();
+        // 메뉴는 개수가 바뀌므로 스크롤 패널 안에 넣는다
+        menuPanel = new JPanel();
         menuPanel.setLayout(null);
         menuPanel.setBackground(Color.LIGHT_GRAY);
-        menuPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
-        menuPanel.setBounds(665, 98, 300, 200);
-        panel.add(menuPanel);
-
-        String[] menuNames = {"아메리카노", "카페라떼", "바닐라라떼", "레몬에이드", "소금빵"};
-        String[] menuPrices = {"4,500원", "5,000원", "5,500원", "5,800원", "3,800원"};
-        for (int i = 0; i < menuNames.length; i++) {
-            JLabel name = new JLabel(menuNames[i]);
-            name.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
-            name.setForeground(Color.BLACK);
-            name.setBounds(15, 12 + i * 36, 150, 30);
-            menuPanel.add(name);
-
-            JLabel price = new JLabel(menuPrices[i]);
-            price.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-            price.setForeground(Color.BLACK);
-            price.setHorizontalAlignment(JLabel.RIGHT);
-            price.setBounds(180, 12 + i * 36, 100, 30);
-            menuPanel.add(price);
-        }
+        JScrollPane menuScroll = new JScrollPane(menuPanel);
+        menuScroll.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        menuScroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        menuScroll.getVerticalScrollBar().setUnitIncrement(16);
+        menuScroll.setBounds(665, 98, 300, 200);
+        panel.add(menuScroll);
 
         JLabel waitTitle = new JLabel("대기 중 주문");
         waitTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
@@ -242,6 +230,38 @@ public class CustomerFrame extends BaseFrame {
         title.setText(cafe.getName() + " · 손님");
         seatPanel.setCafe(cafe);
         countEmptySeat();
+        showMenuInfo();
+    }
+
+    // [20] showMenuInfo - 메뉴 이름과 가격을 보여준다
+    void showMenuInfo() {
+        menuPanel.removeAll();
+        int i = 0;
+        for (MenuItem item : cafe.getMenus()) {
+            JLabel name = new JLabel(item.getName());
+            name.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
+            name.setForeground(Color.BLACK);
+            name.setBounds(15, 8 + i * 36, 150, 30);
+            menuPanel.add(name);
+
+            JLabel price = new JLabel(item.getPriceText());
+            price.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
+            price.setForeground(Color.BLACK);
+            price.setHorizontalAlignment(JLabel.RIGHT);
+            price.setBounds(160, 8 + i * 36, 110, 30);
+            menuPanel.add(price);
+            i++;
+        }
+        if (i == 0) {
+            JLabel none = new JLabel("등록된 메뉴가 없어요");
+            none.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
+            none.setForeground(Color.DARK_GRAY);
+            none.setBounds(15, 10, 250, 30);
+            menuPanel.add(none);
+        }
+        menuPanel.setPreferredSize(new Dimension(270, 16 + Math.max(1, i) * 36));
+        menuPanel.revalidate();
+        menuPanel.repaint();
     }
 
     // 손님이 자리를 클릭했을 때
@@ -274,6 +294,7 @@ public class CustomerFrame extends BaseFrame {
     public void refreshScreen() {
         seatPanel.showSeats();
         countEmptySeat();
+        showMenuInfo();
     }
 
     public static void main(String[] args) {
