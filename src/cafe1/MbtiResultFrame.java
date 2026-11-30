@@ -38,56 +38,56 @@ public class MbtiResultFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 980, 55);
         panel.add(header);
 
         JLabel title = new JLabel("카페 MBTI 결과", CafeApp.icon("mbti.png"), JLabel.LEFT);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(20, 12, 300, 30);
         header.add(title);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 55, 980, 4);
         panel.add(line);
 
         // ===== 왼쪽: 나의 유형 =====
         JLabel leftTitle = new JLabel(newResult ? "검사 결과" : "지난 검사 결과 (" + customer.getTestDate() + ")");
         leftTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        leftTitle.setForeground(Color.WHITE);
+        leftTitle.setForeground(CafeColor.CREAM);
         leftTitle.setBounds(20, 70, 300, 25);
         panel.add(leftTitle);
 
         JPanel myBox = new JPanel();
         myBox.setLayout(null);
-        myBox.setBackground(Color.LIGHT_GRAY);
-        myBox.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        myBox.setBackground(CafeColor.LIGHT_WOOD);
+        myBox.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         myBox.setBounds(20, 98, 320, 430);
         panel.add(myBox);
 
         JLabel myTypeText = new JLabel(customer.getName() + " 님의 카페 유형");
         myTypeText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        myTypeText.setForeground(Color.DARK_GRAY);
+        myTypeText.setForeground(CafeColor.SUB_TEXT);
         myTypeText.setBounds(22, 18, 280, 20);
         myBox.add(myTypeText);
 
         typeLabel = new JLabel(myType);
         typeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 46));
-        typeLabel.setForeground(Color.BLACK);
+        typeLabel.setForeground(CafeColor.LEAF_DARK);
         typeLabel.setBounds(22, 40, 250, 55);
         myBox.add(typeLabel);
 
         JLabel nickname = new JLabel(CafeType.getNickname(myType));
         nickname.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        nickname.setForeground(Color.BLACK);
+        nickname.setForeground(CafeColor.TEXT);
         nickname.setBounds(22, 98, 280, 25);
         myBox.add(nickname);
 
@@ -97,36 +97,36 @@ public class MbtiResultFrame extends BaseFrame {
 
             JLabel l = new JLabel(CafeType.LEFT_NAME[i] + " " + CafeType.LEFT[i]);
             l.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-            l.setForeground(Color.BLACK);
+            l.setForeground(CafeColor.TEXT);
             l.setBounds(22, y, 150, 20);
             myBox.add(l);
 
             JLabel r = new JLabel(CafeType.RIGHT[i] + " " + CafeType.RIGHT_NAME[i]);
             r.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-            r.setForeground(Color.DARK_GRAY);
+            r.setForeground(CafeColor.SUB_TEXT);
             r.setHorizontalAlignment(JLabel.RIGHT);
             r.setBounds(190, y, 107, 20);
             myBox.add(r);
 
             JProgressBar bar = new JProgressBar(0, 100);
             bar.setValue(type.getLeftPercent(i));
-            bar.setForeground(Color.ORANGE);
-            bar.setBackground(Color.WHITE);
-            bar.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+            bar.setForeground(CafeColor.LEAF);
+            bar.setBackground(CafeColor.PAPER);
+            bar.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE));
             bar.setBounds(22, y + 24, 275, 12);
             myBox.add(bar);
         }
 
         JLabel desc = new JLabel("<html>" + CafeType.getDescription(myType) + "</html>");
         desc.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        desc.setForeground(Color.DARK_GRAY);
+        desc.setForeground(CafeColor.SUB_TEXT);
         desc.setBounds(22, 365, 285, 50);
         myBox.add(desc);
 
         // ===== 오른쪽: 맞는 카페 =====
         rightTitle = new JLabel("");
         rightTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        rightTitle.setForeground(Color.WHITE);
+        rightTitle.setForeground(CafeColor.CREAM);
         rightTitle.setBounds(365, 70, 580, 25);
         panel.add(rightTitle);
 
@@ -135,16 +135,16 @@ public class MbtiResultFrame extends BaseFrame {
         // ===== 아래 버튼 =====
         retryButton = new JButton("다시 검사하기");
         retryButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        retryButton.setBackground(Color.LIGHT_GRAY);
-        retryButton.setForeground(Color.BLACK);
+        retryButton.setBackground(CafeColor.LIGHT_WOOD);
+        retryButton.setForeground(CafeColor.TEXT);
         retryButton.setFocusPainted(false);
         retryButton.setBounds(365, 465, 280, 50);
         panel.add(retryButton);
 
         goCafeButton = new JButton("카페 목록 보기");
         goCafeButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        goCafeButton.setBackground(Color.ORANGE);
-        goCafeButton.setForeground(Color.BLACK);
+        goCafeButton.setBackground(CafeColor.LEAF);
+        goCafeButton.setForeground(Color.WHITE);
         goCafeButton.setFocusPainted(false);
         goCafeButton.setBounds(660, 465, 280, 50);
         panel.add(goCafeButton);
@@ -240,13 +240,13 @@ public class MbtiResultFrame extends BaseFrame {
 
         JPanel card = new JPanel();
         card.setLayout(null);
-        card.setBackground(Color.WHITE);
+        card.setBackground(CafeColor.PAPER);
         card.setBounds(365, y, 575, 105);
         card.setCursor(new Cursor(Cursor.HAND_CURSOR));
         if (rank == 0 && match == 4) {
-            card.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 3)); // 제일 잘 맞는 카페
+            card.setBorder(BorderFactory.createLineBorder(CafeColor.LEAF, 3)); // 제일 잘 맞는 카페
         } else {
-            card.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+            card.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         }
 
         JLabel icon = new JLabel(CafeApp.icon("cafe.png"));
@@ -255,7 +255,7 @@ public class MbtiResultFrame extends BaseFrame {
 
         JLabel name = new JLabel(cafe.getName());
         name.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        name.setForeground(Color.BLACK);
+        name.setForeground(CafeColor.TEXT);
         name.setBounds(70, 10, 300, 25);
         card.add(name);
 
@@ -264,8 +264,8 @@ public class MbtiResultFrame extends BaseFrame {
         typeTag.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
         typeTag.setHorizontalAlignment(JLabel.CENTER);
         typeTag.setBounds(400, 14, 155, 22);
-        typeTag.setBackground(match == 4 ? Color.ORANGE : (match >= 3 ? Color.GREEN : Color.LIGHT_GRAY));
-        typeTag.setForeground(Color.BLACK);
+        typeTag.setBackground(match == 4 ? CafeColor.LEAF : (match >= 3 ? CafeColor.LEAF_LIGHT : CafeColor.LIGHT_WOOD));
+        typeTag.setForeground(CafeColor.TEXT);
         card.add(typeTag);
 
         String waitText = cafe.showRemainingOrder() == 0 ? "바로 픽업 가능"
@@ -273,27 +273,27 @@ public class MbtiResultFrame extends BaseFrame {
                         + cafe.timePickup().format(DateTimeFormatter.ofPattern("HH:mm")) + " 픽업";
         JLabel info = new JLabel(waitText + " · 콘센트석 " + cafe.getOutletCount());
         info.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        info.setForeground(Color.DARK_GRAY);
+        info.setForeground(CafeColor.SUB_TEXT);
         info.setBounds(70, 38, 400, 20);
         card.add(info);
 
         JLabel seatText = new JLabel("빈자리");
         seatText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        seatText.setForeground(Color.DARK_GRAY);
+        seatText.setForeground(CafeColor.SUB_TEXT);
         seatText.setBounds(18, 70, 50, 20);
         card.add(seatText);
 
         JProgressBar seatBar = new JProgressBar(0, Math.max(1, all));
         seatBar.setValue(empty);
-        seatBar.setForeground(Color.ORANGE);
-        seatBar.setBackground(Color.WHITE);
-        seatBar.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        seatBar.setForeground(CafeColor.LEAF);
+        seatBar.setBackground(CafeColor.PAPER);
+        seatBar.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE));
         seatBar.setBounds(70, 74, 400, 12);
         card.add(seatBar);
 
         JLabel seatCount = new JLabel(empty == 0 ? "만석" : empty + " / " + all);
         seatCount.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        seatCount.setForeground(empty == 0 ? Color.RED : Color.BLACK);
+        seatCount.setForeground(empty == 0 ? CafeColor.ERROR : CafeColor.TEXT);
         seatCount.setHorizontalAlignment(JLabel.RIGHT);
         seatCount.setBounds(480, 68, 75, 22);
         card.add(seatCount);

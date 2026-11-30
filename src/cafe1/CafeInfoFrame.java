@@ -51,44 +51,44 @@ public class CafeInfoFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 900, 55);
         panel.add(header);
 
         JLabel title = new JLabel(cafe == null ? "새 카페 등록" : cafe.getName() + " · 매장 정보");
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(20, 12, 400, 30);
         header.add(title);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 55, 900, 4);
         panel.add(line);
 
         // ===== 왼쪽: 기본 정보 =====
         JLabel basicTitle = new JLabel("기본 정보");
         basicTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        basicTitle.setForeground(Color.WHITE);
+        basicTitle.setForeground(CafeColor.CREAM);
         basicTitle.setBounds(20, 70, 200, 25);
         panel.add(basicTitle);
 
         JPanel basicBox = new JPanel();
         basicBox.setLayout(null);
-        basicBox.setBackground(Color.LIGHT_GRAY);
-        basicBox.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        basicBox.setBackground(CafeColor.LIGHT_WOOD);
+        basicBox.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         basicBox.setBounds(20, 98, 320, 330);
         panel.add(basicBox);
 
         JLabel nameLabel = new JLabel("카페 이름");
         nameLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        nameLabel.setForeground(Color.BLACK);
+        nameLabel.setForeground(CafeColor.TEXT);
         nameLabel.setBounds(20, 15, 200, 20);
         basicBox.add(nameLabel);
 
@@ -99,7 +99,7 @@ public class CafeInfoFrame extends BaseFrame {
 
         JLabel addressLabel = new JLabel("위치 (3단계 거리별 카페용)");
         addressLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        addressLabel.setForeground(Color.BLACK);
+        addressLabel.setForeground(CafeColor.TEXT);
         addressLabel.setBounds(20, 82, 280, 20);
         basicBox.add(addressLabel);
 
@@ -110,7 +110,7 @@ public class CafeInfoFrame extends BaseFrame {
 
         JLabel timeLabel = new JLabel("영업시간");
         timeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        timeLabel.setForeground(Color.BLACK);
+        timeLabel.setForeground(CafeColor.TEXT);
         timeLabel.setBounds(20, 149, 200, 20);
         basicBox.add(timeLabel);
 
@@ -122,7 +122,7 @@ public class CafeInfoFrame extends BaseFrame {
 
         JLabel wave = new JLabel("~");
         wave.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        wave.setForeground(Color.BLACK);
+        wave.setForeground(CafeColor.TEXT);
         wave.setHorizontalAlignment(JLabel.CENTER);
         wave.setBounds(140, 171, 40, 32);
         basicBox.add(wave);
@@ -135,66 +135,66 @@ public class CafeInfoFrame extends BaseFrame {
 
         JLabel timeHelp = new JLabel("시:분 형식(HH:mm)으로 입력");
         timeHelp.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        timeHelp.setForeground(Color.DARK_GRAY);
+        timeHelp.setForeground(CafeColor.SUB_TEXT);
         timeHelp.setBounds(20, 207, 280, 18);
         basicBox.add(timeHelp);
 
         JLabel seatNote = new JLabel("<html>자리 배치와 메뉴는 저장한 뒤<br>가게 화면에서 편집할 수 있어요.</html>");
         seatNote.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        seatNote.setForeground(Color.DARK_GRAY);
+        seatNote.setForeground(CafeColor.SUB_TEXT);
         seatNote.setBounds(20, 250, 280, 40);
         basicBox.add(seatNote);
 
         // ===== 왼쪽 아래: 자동으로 정해진 유형 =====
         JPanel typeBox = new JPanel();
         typeBox.setLayout(null);
-        typeBox.setBackground(Color.GREEN);
-        typeBox.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 2));
+        typeBox.setBackground(CafeColor.LEAF_LIGHT);
+        typeBox.setBorder(BorderFactory.createLineBorder(CafeColor.LEAF, 2));
         typeBox.setBounds(20, 440, 320, 110);
         panel.add(typeBox);
 
         JLabel typeText = new JLabel("이 카페의 MBTI 유형 (자동)");
         typeText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        typeText.setForeground(Color.BLACK);
+        typeText.setForeground(CafeColor.TEXT);
         typeText.setBounds(20, 12, 280, 20);
         typeBox.add(typeText);
 
         typeLabel = new JLabel("");
         typeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 40));
-        typeLabel.setForeground(Color.BLACK);
+        typeLabel.setForeground(CafeColor.LEAF_DARK);
         typeLabel.setBounds(20, 34, 200, 50);
         typeBox.add(typeLabel);
 
         typeNick = new JLabel("");
         typeNick.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        typeNick.setForeground(Color.BLACK);
+        typeNick.setForeground(CafeColor.TEXT);
         typeNick.setBounds(20, 82, 280, 20);
         typeBox.add(typeNick);
 
         // ===== 오른쪽: 매장 환경 (카페 MBTI) =====
         JLabel envTitle = new JLabel("매장 환경 · 카페 MBTI 기준");
         envTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        envTitle.setForeground(Color.WHITE);
+        envTitle.setForeground(CafeColor.CREAM);
         envTitle.setBounds(365, 70, 400, 25);
         panel.add(envTitle);
 
         JPanel envBox = new JPanel();
         envBox.setLayout(null);
-        envBox.setBackground(Color.LIGHT_GRAY);
-        envBox.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        envBox.setBackground(CafeColor.LIGHT_WOOD);
+        envBox.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         envBox.setBounds(365, 98, 500, 390);
         panel.add(envBox);
 
         // 1. 소리 Q / E
         JLabel soundTitle = new JLabel("소리 · 매장 음악과 대화 소리는?");
         soundTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        soundTitle.setForeground(Color.BLACK);
+        soundTitle.setForeground(CafeColor.TEXT);
         soundTitle.setBounds(20, 14, 400, 20);
         envBox.add(soundTitle);
 
         JLabel quiet = new JLabel("조용함 Q");
         quiet.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        quiet.setForeground(Color.DARK_GRAY);
+        quiet.setForeground(CafeColor.SUB_TEXT);
         quiet.setBounds(20, 44, 70, 20);
         envBox.add(quiet);
 
@@ -202,26 +202,26 @@ public class CafeInfoFrame extends BaseFrame {
         musicSlider.setMajorTickSpacing(1);
         musicSlider.setPaintTicks(true);
         musicSlider.setSnapToTicks(true);
-        musicSlider.setBackground(Color.LIGHT_GRAY);
+        musicSlider.setBackground(CafeColor.LIGHT_WOOD);
         musicSlider.setBounds(90, 38, 300, 40);
         envBox.add(musicSlider);
 
         JLabel loud = new JLabel("E 활기참");
         loud.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        loud.setForeground(Color.DARK_GRAY);
+        loud.setForeground(CafeColor.SUB_TEXT);
         loud.setBounds(400, 44, 80, 20);
         envBox.add(loud);
 
         // 2. 목적 W / R
         JLabel purposeTitle = new JLabel("목적 · 작업하기 좋은 환경인가요?");
         purposeTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        purposeTitle.setForeground(Color.BLACK);
+        purposeTitle.setForeground(CafeColor.TEXT);
         purposeTitle.setBounds(20, 92, 400, 20);
         envBox.add(purposeTitle);
 
         JLabel outletLabel = new JLabel("콘센트 있는 자리 수");
         outletLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        outletLabel.setForeground(Color.BLACK);
+        outletLabel.setForeground(CafeColor.TEXT);
         outletLabel.setBounds(20, 120, 150, 28);
         envBox.add(outletLabel);
 
@@ -240,8 +240,8 @@ public class CafeInfoFrame extends BaseFrame {
         int[] checkX = {16, 130, 260};
         for (int i = 0; i < checks.length; i++) {
             checks[i].setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-            checks[i].setForeground(Color.BLACK);
-            checks[i].setBackground(Color.LIGHT_GRAY);
+            checks[i].setForeground(CafeColor.TEXT);
+            checks[i].setBackground(CafeColor.LIGHT_WOOD);
             checks[i].setBounds(checkX[i], 156, (i == 2) ? 170 : 110, 26);
             envBox.add(checks[i]);
         }
@@ -249,16 +249,16 @@ public class CafeInfoFrame extends BaseFrame {
         // 3. 인원 S / G (자동)
         JLabel groupTitle = new JLabel("인원 · 1인석과 단체석 비율 (배치도에서 자동)");
         groupTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        groupTitle.setForeground(Color.BLACK);
+        groupTitle.setForeground(CafeColor.TEXT);
         groupTitle.setBounds(20, 198, 450, 20);
         envBox.add(groupTitle);
 
         seatAutoLabel = new JLabel("");
         seatAutoLabel.setOpaque(true);
         seatAutoLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        seatAutoLabel.setBackground(Color.WHITE);
-        seatAutoLabel.setForeground(Color.BLACK);
-        seatAutoLabel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
+        seatAutoLabel.setBackground(CafeColor.PAPER);
+        seatAutoLabel.setForeground(CafeColor.TEXT);
+        seatAutoLabel.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 1));
         seatAutoLabel.setHorizontalAlignment(JLabel.CENTER);
         seatAutoLabel.setBounds(20, 224, 460, 32);
         envBox.add(seatAutoLabel);
@@ -266,7 +266,7 @@ public class CafeInfoFrame extends BaseFrame {
         // 4. 분위기 M / P
         JLabel moodTitle = new JLabel("분위기 · 어떤 카페에 가까운가요?");
         moodTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        moodTitle.setForeground(Color.BLACK);
+        moodTitle.setForeground(CafeColor.TEXT);
         moodTitle.setBounds(20, 272, 400, 20);
         envBox.add(moodTitle);
 
@@ -279,7 +279,7 @@ public class CafeInfoFrame extends BaseFrame {
             moods[i].setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
             moods[i].setFocusPainted(false);
             moods[i].setBorderPainted(true);
-            moods[i].setForeground(Color.BLACK);
+            moods[i].setForeground(CafeColor.TEXT);
             moods[i].setBounds(20 + i * 235, 300, 225, 60);
             moodGroup.add(moods[i]);
             envBox.add(moods[i]);
@@ -288,16 +288,16 @@ public class CafeInfoFrame extends BaseFrame {
         // ===== 아래 버튼 =====
         cancelButton = new JButton("취소");
         cancelButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        cancelButton.setBackground(Color.LIGHT_GRAY);
-        cancelButton.setForeground(Color.BLACK);
+        cancelButton.setBackground(CafeColor.LIGHT_WOOD);
+        cancelButton.setForeground(CafeColor.TEXT);
         cancelButton.setFocusPainted(false);
         cancelButton.setBounds(365, 500, 150, 50);
         panel.add(cancelButton);
 
         saveButton = new JButton("저장");
         saveButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        saveButton.setBackground(Color.ORANGE);
-        saveButton.setForeground(Color.BLACK);
+        saveButton.setBackground(CafeColor.LEAF);
+        saveButton.setForeground(Color.WHITE);
         saveButton.setFocusPainted(false);
         saveButton.setBounds(525, 500, 340, 50);
         panel.add(saveButton);
@@ -403,11 +403,11 @@ public class CafeInfoFrame extends BaseFrame {
         JRadioButton[] moods = {moodRadio, practicalRadio};
         for (JRadioButton r : moods) {
             if (r.isSelected()) {
-                r.setBackground(Color.GREEN);
-                r.setBorder(BorderFactory.createLineBorder(Color.ORANGE, 2));
+                r.setBackground(CafeColor.LEAF_LIGHT);
+                r.setBorder(BorderFactory.createLineBorder(CafeColor.LEAF, 2));
             } else {
-                r.setBackground(Color.WHITE);
-                r.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+                r.setBackground(CafeColor.PAPER);
+                r.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
             }
         }
     }

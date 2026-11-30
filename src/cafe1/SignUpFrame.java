@@ -29,53 +29,53 @@ public class SignUpFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 420, 50);
         panel.add(header);
 
         JLabel title = new JLabel("회원가입");
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(20, 10, 300, 30);
         header.add(title);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 50, 420, 4);
         panel.add(line);
 
         JPanel box = new JPanel();
         box.setLayout(null);
-        box.setBackground(Color.LIGHT_GRAY);
-        box.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        box.setBackground(CafeColor.LIGHT_WOOD);
+        box.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         box.setBounds(30, 75, 345, 465);
         panel.add(box);
 
         // 계정 종류
         JLabel typeLabel = new JLabel("계정 종류");
         typeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        typeLabel.setForeground(Color.BLACK);
+        typeLabel.setForeground(CafeColor.LEAF_DARK);
         typeLabel.setBounds(25, 18, 100, 20);
         box.add(typeLabel);
 
         customerRadio = new JRadioButton("손님");
         customerRadio.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        customerRadio.setForeground(Color.BLACK);
-        customerRadio.setBackground(Color.LIGHT_GRAY);
+        customerRadio.setForeground(CafeColor.TEXT);
+        customerRadio.setBackground(CafeColor.LIGHT_WOOD);
         customerRadio.setSelected(true);
         customerRadio.setBounds(22, 40, 80, 26);
         box.add(customerRadio);
 
         ownerRadio = new JRadioButton("가게(점주)");
         ownerRadio.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        ownerRadio.setForeground(Color.BLACK);
-        ownerRadio.setBackground(Color.LIGHT_GRAY);
+        ownerRadio.setForeground(CafeColor.TEXT);
+        ownerRadio.setBackground(CafeColor.LIGHT_WOOD);
         ownerRadio.setBounds(110, 40, 120, 26);
         box.add(ownerRadio);
 
@@ -86,7 +86,7 @@ public class SignUpFrame extends BaseFrame {
         // 아이디 + 중복 확인
         JLabel idLabel = new JLabel("아이디");
         idLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        idLabel.setForeground(Color.BLACK);
+        idLabel.setForeground(CafeColor.TEXT);
         idLabel.setBounds(25, 78, 100, 20);
         box.add(idLabel);
 
@@ -97,8 +97,8 @@ public class SignUpFrame extends BaseFrame {
 
         idCheckButton = new JButton("중복 확인");
         idCheckButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        idCheckButton.setBackground(Color.BLACK);
-        idCheckButton.setForeground(Color.WHITE);
+        idCheckButton.setBackground(CafeColor.DARK_BROWN);
+        idCheckButton.setForeground(CafeColor.CREAM);
         idCheckButton.setFocusPainted(false);
         idCheckButton.setBounds(228, 100, 92, 32);
         box.add(idCheckButton);
@@ -106,7 +106,7 @@ public class SignUpFrame extends BaseFrame {
         // 비밀번호
         JLabel pwLabel = new JLabel("비밀번호");
         pwLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        pwLabel.setForeground(Color.BLACK);
+        pwLabel.setForeground(CafeColor.TEXT);
         pwLabel.setBounds(25, 142, 100, 20);
         box.add(pwLabel);
 
@@ -116,7 +116,7 @@ public class SignUpFrame extends BaseFrame {
 
         JLabel pwCheckLabel = new JLabel("비밀번호 확인");
         pwCheckLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        pwCheckLabel.setForeground(Color.BLACK);
+        pwCheckLabel.setForeground(CafeColor.TEXT);
         pwCheckLabel.setBounds(25, 206, 150, 20);
         box.add(pwCheckLabel);
 
@@ -127,7 +127,7 @@ public class SignUpFrame extends BaseFrame {
         // 이름 (손님 화면 인사말 / 주문 이름에 사용)
         JLabel nameLabel = new JLabel("이름(닉네임)");
         nameLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        nameLabel.setForeground(Color.BLACK);
+        nameLabel.setForeground(CafeColor.TEXT);
         nameLabel.setBounds(25, 270, 150, 20);
         box.add(nameLabel);
 
@@ -139,22 +139,22 @@ public class SignUpFrame extends BaseFrame {
         // 오류 메시지 (아이디 중복, 비밀번호 불일치, 빈칸 등)
         errorLabel = new JLabel("");
         errorLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        errorLabel.setForeground(Color.RED);
+        errorLabel.setForeground(CafeColor.ERROR);
         errorLabel.setBounds(25, 334, 295, 20);
         box.add(errorLabel);
 
         signUpButton = new JButton("가입하기");
         signUpButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        signUpButton.setBackground(Color.ORANGE);
-        signUpButton.setForeground(Color.BLACK);
+        signUpButton.setBackground(CafeColor.LEAF);
+        signUpButton.setForeground(Color.WHITE);
         signUpButton.setFocusPainted(false);
         signUpButton.setBounds(25, 370, 295, 40);
         box.add(signUpButton);
 
         cancelButton = new JButton("로그인 화면으로");
         cancelButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        cancelButton.setBackground(Color.WHITE);
-        cancelButton.setForeground(Color.BLACK);
+        cancelButton.setBackground(CafeColor.PAPER);
+        cancelButton.setForeground(CafeColor.TEXT);
         cancelButton.setFocusPainted(false);
         cancelButton.setBounds(25, 418, 295, 32);
         box.add(cancelButton);
@@ -192,7 +192,7 @@ public class SignUpFrame extends BaseFrame {
             showError("이미 사용 중인 아이디입니다");
             checkedId = null;
         } else {
-            errorLabel.setForeground(Color.BLUE);
+            errorLabel.setForeground(CafeColor.LEAF_DARK);
             errorLabel.setText("사용할 수 있는 아이디입니다");
             checkedId = id;
         }
@@ -252,7 +252,7 @@ public class SignUpFrame extends BaseFrame {
     }
 
     private void showError(String message) {
-        errorLabel.setForeground(Color.RED);
+        errorLabel.setForeground(CafeColor.ERROR);
         errorLabel.setText(message);
         SoundPlayer.play(SoundPlayer.ERROR);
     }

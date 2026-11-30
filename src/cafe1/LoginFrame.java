@@ -21,12 +21,12 @@ public class LoginFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 420, 50);
         panel.add(header);
 
@@ -34,38 +34,38 @@ public class LoginFrame extends BaseFrame {
         JLabel title = new JLabel("카자 알리미", CafeApp.icon("logo.png"), JLabel.LEFT);
         title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(15, 3, 300, 44);
         header.add(title);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 50, 420, 4);
         panel.add(line);
 
         JPanel box = new JPanel();
         box.setLayout(null);
-        box.setBackground(Color.LIGHT_GRAY);
-        box.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        box.setBackground(CafeColor.LIGHT_WOOD);
+        box.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         box.setBounds(30, 80, 345, 330);
         panel.add(box);
 
         JLabel hello = new JLabel("어서 오세요");
         hello.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 22));
-        hello.setForeground(Color.BLACK);
+        hello.setForeground(CafeColor.TEXT);
         hello.setBounds(25, 20, 250, 30);
         box.add(hello);
 
         JLabel sub = new JLabel("가기 전에 빈자리와 대기시간을 확인하세요");
         sub.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        sub.setForeground(Color.DARK_GRAY);
+        sub.setForeground(CafeColor.SUB_TEXT);
         sub.setBounds(25, 50, 300, 20);
         box.add(sub);
 
         JLabel idLabel = new JLabel("아이디");
         idLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        idLabel.setForeground(Color.BLACK);
+        idLabel.setForeground(CafeColor.TEXT);
         idLabel.setBounds(25, 85, 100, 20);
         box.add(idLabel);
 
@@ -76,7 +76,7 @@ public class LoginFrame extends BaseFrame {
 
         JLabel pwLabel = new JLabel("비밀번호");
         pwLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        pwLabel.setForeground(Color.BLACK);
+        pwLabel.setForeground(CafeColor.TEXT);
         pwLabel.setBounds(25, 148, 100, 20);
         box.add(pwLabel);
 
@@ -86,35 +86,35 @@ public class LoginFrame extends BaseFrame {
 
         ownerLoginButton = new JButton("가게 로그인");
         ownerLoginButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        ownerLoginButton.setBackground(Color.BLACK);
-        ownerLoginButton.setForeground(Color.WHITE);
+        ownerLoginButton.setBackground(CafeColor.DARK_BROWN);
+        ownerLoginButton.setForeground(CafeColor.CREAM);
         ownerLoginButton.setFocusPainted(false);
         ownerLoginButton.setBounds(25, 220, 140, 40);
         box.add(ownerLoginButton);
 
         userLoginButton = new JButton("사용자 로그인");
         userLoginButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        userLoginButton.setBackground(Color.ORANGE);
-        userLoginButton.setForeground(Color.BLACK);
+        userLoginButton.setBackground(CafeColor.LEAF);
+        userLoginButton.setForeground(Color.WHITE);
         userLoginButton.setFocusPainted(false);
         userLoginButton.setBounds(180, 220, 140, 40);
         box.add(userLoginButton);
 
         errorLabel = new JLabel("");
         errorLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        errorLabel.setForeground(Color.RED);
+        errorLabel.setForeground(CafeColor.ERROR);
         errorLabel.setBounds(25, 268, 295, 20);
         box.add(errorLabel);
 
         JLabel signUpText = new JLabel("계정이 없으신가요?");
         signUpText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        signUpText.setForeground(Color.DARK_GRAY);
+        signUpText.setForeground(CafeColor.SUB_TEXT);
         signUpText.setBounds(25, 295, 120, 20);
         box.add(signUpText);
 
         JLabel signUp = new JLabel("회원가입");
         signUp.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        signUp.setForeground(Color.BLUE);
+        signUp.setForeground(CafeColor.LEAF_DARK);
         signUp.setCursor(new Cursor(Cursor.HAND_CURSOR));
         signUp.setBounds(140, 295, 80, 20);
         box.add(signUp);

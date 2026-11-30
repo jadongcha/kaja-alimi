@@ -2,7 +2,7 @@ package cafe1;
 
 import java.awt.Color;
 
-// 앱 전체에서 쓰는 색깔 모음
+// 앱 전체에서 쓰는 색깔 모음 (나무 카페 느낌의 갈색 · 크림 · 초록)
 // 자바 기본 Color 에는 BROWN 같은 색이 없어서, 여기서 한 번만 만들어 두고
 // 다른 화면에서는 CafeColor.BROWN 처럼 이름으로만 가져다 쓴다.
 // 색을 바꾸고 싶으면 이 파일만 고치면 모든 화면이 같이 바뀐다.
@@ -15,7 +15,7 @@ public class CafeColor {
     public static final Color WOOD_LINE = new Color(201, 169, 126);  // 박스 테두리
     public static final Color BAR_BACK = new Color(226, 203, 164);   // 막대 바탕, 대기 상태
     public static final Color CREAM = new Color(251, 243, 226);      // 진한 배경 위 글씨
-    public static final Color PAPER = new Color(255, 251, 242);      // 보기 버튼 바탕
+    public static final Color PAPER = new Color(255, 251, 242);      // 카드, 보기 버튼 바탕
 
     // 자리
     public static final Color USED_SEAT = new Color(160, 112, 63);   // 사용 중인 자리
