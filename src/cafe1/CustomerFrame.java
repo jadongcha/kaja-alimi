@@ -36,69 +36,69 @@ public class CustomerFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 1000, 55);
         panel.add(header);
 
         title = new JLabel("손님", CafeApp.icon("logo.png"), JLabel.LEFT);
         title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(15, 5, 420, 45);
         header.add(title);
 
         // 카페 목록(CafeListFrame)으로 돌아가기
         listButton = new JButton("카페 목록");
         listButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        listButton.setBackground(Color.LIGHT_GRAY);
-        listButton.setForeground(Color.BLACK);
+        listButton.setBackground(CafeColor.LIGHT_WOOD);
+        listButton.setForeground(CafeColor.TEXT);
         listButton.setFocusPainted(false);
         listButton.setBounds(445, 12, 105, 32);
         header.add(listButton);
 
         JLabel cafeLabel = new JLabel("카페");
         cafeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        cafeLabel.setForeground(Color.WHITE);
+        cafeLabel.setForeground(CafeColor.CREAM);
         cafeLabel.setBounds(565, 15, 40, 25);
         header.add(cafeLabel);
 
         // 등록된 모든 카페 (Vector 로 콤보박스 만들기)
         cafeBox = new JComboBox<Cafe>(CafeApp.cafes.loadCafeList());
         cafeBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        cafeBox.setBackground(Color.LIGHT_GRAY);
+        cafeBox.setBackground(CafeColor.LIGHT_WOOD);
         cafeBox.setBounds(600, 13, 140, 30);
         header.add(cafeBox);
 
         mbtiButton = new JButton("카페 MBTI");
         mbtiButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        mbtiButton.setBackground(Color.ORANGE);
-        mbtiButton.setForeground(Color.BLACK);
+        mbtiButton.setBackground(CafeColor.LEAF);
+        mbtiButton.setForeground(Color.WHITE);
         mbtiButton.setFocusPainted(false);
         mbtiButton.setBounds(755, 12, 105, 32);
         header.add(mbtiButton);
 
         logoutButton = new JButton("로그아웃");
         logoutButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        logoutButton.setBackground(Color.LIGHT_GRAY);
-        logoutButton.setForeground(Color.BLACK);
+        logoutButton.setBackground(CafeColor.LIGHT_WOOD);
+        logoutButton.setForeground(CafeColor.TEXT);
         logoutButton.setFocusPainted(false);
         logoutButton.setBounds(870, 12, 95, 32);
         header.add(logoutButton);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 55, 1000, 4);
         panel.add(line);
 
         JLabel seatTitle = new JLabel("자리 배치도 · 빈자리를 클릭해 보세요");
         seatTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        seatTitle.setForeground(Color.WHITE);
+        seatTitle.setForeground(CafeColor.CREAM);
         seatTitle.setBounds(20, 70, 400, 25);
         panel.add(seatTitle);
 
@@ -120,34 +120,34 @@ public class CustomerFrame extends BaseFrame {
 
         JLabel usedBox = new JLabel();
         usedBox.setOpaque(true);
-        usedBox.setBackground(Color.GRAY);
-        usedBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        usedBox.setBackground(CafeColor.USED_SEAT);
+        usedBox.setBorder(BorderFactory.createLineBorder(CafeColor.DARK_BROWN));
         usedBox.setBounds(22, 551, 16, 16);
         panel.add(usedBox);
 
         JLabel usedText = new JLabel("사용 중");
         usedText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        usedText.setForeground(Color.WHITE);
+        usedText.setForeground(CafeColor.CREAM);
         usedText.setBounds(44, 548, 60, 22);
         panel.add(usedText);
 
         JLabel emptyBox = new JLabel();
         emptyBox.setOpaque(true);
-        emptyBox.setBackground(Color.GREEN);
-        emptyBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        emptyBox.setBackground(CafeColor.LEAF_LIGHT);
+        emptyBox.setBorder(BorderFactory.createLineBorder(CafeColor.DARK_BROWN));
         emptyBox.setBounds(112, 551, 16, 16);
         panel.add(emptyBox);
 
         JLabel emptyText = new JLabel("빈자리");
         emptyText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        emptyText.setForeground(Color.WHITE);
+        emptyText.setForeground(CafeColor.CREAM);
         emptyText.setBounds(134, 548, 60, 22);
         panel.add(emptyText);
 
         emptyCountLabel = new JLabel("빈자리 0 / 0");
         emptyCountLabel.setOpaque(true);
-        emptyCountLabel.setBackground(Color.ORANGE);
-        emptyCountLabel.setForeground(Color.BLACK);
+        emptyCountLabel.setBackground(CafeColor.LEAF);
+        emptyCountLabel.setForeground(Color.WHITE);
         emptyCountLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
         emptyCountLabel.setHorizontalAlignment(JLabel.CENTER);
         emptyCountLabel.setBounds(520, 545, 120, 28);
@@ -155,16 +155,16 @@ public class CustomerFrame extends BaseFrame {
 
         JLabel menuTitle = new JLabel("메뉴");
         menuTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        menuTitle.setForeground(Color.WHITE);
+        menuTitle.setForeground(CafeColor.CREAM);
         menuTitle.setBounds(665, 70, 200, 25);
         panel.add(menuTitle);
 
         // 메뉴는 개수가 바뀌므로 스크롤 패널 안에 넣는다
         menuPanel = new JPanel();
         menuPanel.setLayout(null);
-        menuPanel.setBackground(Color.LIGHT_GRAY);
+        menuPanel.setBackground(CafeColor.LIGHT_WOOD);
         JScrollPane menuScroll = new JScrollPane(menuPanel);
-        menuScroll.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        menuScroll.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         menuScroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         menuScroll.getVerticalScrollBar().setUnitIncrement(16);
         menuScroll.setBounds(665, 98, 300, 200);
@@ -172,48 +172,48 @@ public class CustomerFrame extends BaseFrame {
 
         JLabel waitTitle = new JLabel("대기 중 주문");
         waitTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        waitTitle.setForeground(Color.WHITE);
+        waitTitle.setForeground(CafeColor.CREAM);
         waitTitle.setBounds(665, 312, 200, 25);
         panel.add(waitTitle);
 
         JPanel waitPanel = new JPanel();
         waitPanel.setLayout(null);
-        waitPanel.setBackground(Color.LIGHT_GRAY);
-        waitPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        waitPanel.setBackground(CafeColor.LIGHT_WOOD);
+        waitPanel.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         waitPanel.setBounds(665, 340, 300, 110);
         panel.add(waitPanel);
 
         waitText = new JLabel("");
         waitText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        waitText.setForeground(Color.DARK_GRAY);
+        waitText.setForeground(CafeColor.SUB_TEXT);
         waitText.setBounds(15, 12, 250, 20);
         waitPanel.add(waitText);
 
         // 이미지: 시계 아이콘
         pickupLabel = new JLabel("", CafeApp.icon("clock.png"), JLabel.LEFT);
         pickupLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 24));
-        pickupLabel.setForeground(Color.BLACK);
+        pickupLabel.setForeground(CafeColor.LEAF_DARK);
         pickupLabel.setBounds(15, 36, 270, 35);
         waitPanel.add(pickupLabel);
 
         refreshText = new JLabel("");
         refreshText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        refreshText.setForeground(Color.DARK_GRAY);
+        refreshText.setForeground(CafeColor.SUB_TEXT);
         refreshText.setBounds(15, 78, 170, 20);
         waitPanel.add(refreshText);
 
         // 지금은 버튼으로 새로고침 (나중에 스레드로 30초마다 자동 새로고침)
         refreshButton = new JButton("새로고침");
         refreshButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        refreshButton.setBackground(Color.WHITE);
-        refreshButton.setForeground(Color.BLACK);
+        refreshButton.setBackground(CafeColor.PAPER);
+        refreshButton.setForeground(CafeColor.TEXT);
         refreshButton.setFocusPainted(false);
         refreshButton.setBounds(195, 74, 90, 26);
         waitPanel.add(refreshButton);
 
         JLabel orderNotice = new JLabel("<html>앞에 밀린 주문의 제조 시간을 더해서<br>지금 주문하면 언제 받을지 알려드려요.</html>");
         orderNotice.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        orderNotice.setForeground(Color.LIGHT_GRAY);
+        orderNotice.setForeground(CafeColor.LIGHT_WOOD);
         orderNotice.setBounds(665, 458, 300, 40);
         panel.add(orderNotice);
 
@@ -291,13 +291,13 @@ public class CustomerFrame extends BaseFrame {
         for (MenuItem item : cafe.getMenus()) {
             JLabel name = new JLabel(item.getName());
             name.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
-            name.setForeground(Color.BLACK);
+            name.setForeground(CafeColor.TEXT);
             name.setBounds(15, 8 + i * 36, 150, 30);
             menuPanel.add(name);
 
             JLabel price = new JLabel(item.getPriceText());
             price.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-            price.setForeground(Color.BLACK);
+            price.setForeground(CafeColor.TEXT);
             price.setHorizontalAlignment(JLabel.RIGHT);
             price.setBounds(160, 8 + i * 36, 110, 30);
             menuPanel.add(price);
@@ -306,7 +306,7 @@ public class CustomerFrame extends BaseFrame {
         if (i == 0) {
             JLabel none = new JLabel("등록된 메뉴가 없어요");
             none.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-            none.setForeground(Color.DARK_GRAY);
+            none.setForeground(CafeColor.SUB_TEXT);
             none.setBounds(15, 10, 250, 30);
             menuPanel.add(none);
         }

@@ -51,109 +51,109 @@ public class OwnerFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         // ===== 제목줄 =====
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 1100, 55);
         panel.add(header);
 
         title = new JLabel("가게 관리", CafeApp.icon("logo.png"), JLabel.LEFT);
         title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(15, 5, 420, 45);
         header.add(title);
 
         // 매장 정보 (음악 크기, 콘센트 등 카페 MBTI용 환경) -> CafeInfoFrame
         cafeInfoButton = new JButton("매장 정보");
         cafeInfoButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        cafeInfoButton.setBackground(Color.LIGHT_GRAY);
-        cafeInfoButton.setForeground(Color.BLACK);
+        cafeInfoButton.setBackground(CafeColor.LIGHT_WOOD);
+        cafeInfoButton.setForeground(CafeColor.TEXT);
         cafeInfoButton.setFocusPainted(false);
         cafeInfoButton.setBounds(455, 12, 95, 32);
         header.add(cafeInfoButton);
 
         JLabel cafeLabel = new JLabel("카페");
         cafeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        cafeLabel.setForeground(Color.WHITE);
+        cafeLabel.setForeground(CafeColor.CREAM);
         cafeLabel.setBounds(565, 15, 40, 25);
         header.add(cafeLabel);
 
         // 이 점주의 카페만 콤보박스에 넣는다 (Vector 사용)
         cafeBox = new JComboBox<Cafe>(new Vector<Cafe>());
         cafeBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        cafeBox.setBackground(Color.LIGHT_GRAY);
+        cafeBox.setBackground(CafeColor.LIGHT_WOOD);
         cafeBox.setBounds(600, 13, 140, 30);
         header.add(cafeBox);
 
         addCafeButton = new JButton("카페 추가");
         addCafeButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        addCafeButton.setBackground(Color.LIGHT_GRAY);
-        addCafeButton.setForeground(Color.BLACK);
+        addCafeButton.setBackground(CafeColor.LIGHT_WOOD);
+        addCafeButton.setForeground(CafeColor.TEXT);
         addCafeButton.setFocusPainted(false);
         addCafeButton.setBounds(755, 12, 95, 32);
         header.add(addCafeButton);
 
         deleteCafeButton = new JButton("카페 삭제");
         deleteCafeButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        deleteCafeButton.setBackground(Color.LIGHT_GRAY);
-        deleteCafeButton.setForeground(Color.BLACK);
+        deleteCafeButton.setBackground(CafeColor.LIGHT_WOOD);
+        deleteCafeButton.setForeground(CafeColor.TEXT);
         deleteCafeButton.setFocusPainted(false);
         deleteCafeButton.setBounds(858, 12, 95, 32);
         header.add(deleteCafeButton);
 
         logoutButton = new JButton("로그아웃");
         logoutButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        logoutButton.setBackground(Color.ORANGE);
-        logoutButton.setForeground(Color.BLACK);
+        logoutButton.setBackground(CafeColor.LEAF);
+        logoutButton.setForeground(Color.WHITE);
         logoutButton.setFocusPainted(false);
         logoutButton.setBounds(970, 12, 95, 32);
         header.add(logoutButton);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 55, 1100, 4);
         panel.add(line);
 
         // ===== 왼쪽: 자리 배치도 편집 =====
         JLabel seatTitle = new JLabel("자리 배치도 편집");
         seatTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        seatTitle.setForeground(Color.WHITE);
+        seatTitle.setForeground(CafeColor.CREAM);
         seatTitle.setBounds(20, 70, 200, 25);
         panel.add(seatTitle);
 
         String[] seatTypes = {"1인석", "2인 테이블", "4인 테이블", "소파석"};
         seatTypeBox = new JComboBox<String>(seatTypes);
         seatTypeBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        seatTypeBox.setBackground(Color.LIGHT_GRAY);
+        seatTypeBox.setBackground(CafeColor.LIGHT_WOOD);
         seatTypeBox.setBounds(20, 100, 130, 32);
         panel.add(seatTypeBox);
 
         addSeatButton = new JButton("+ 자리 추가");
         addSeatButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        addSeatButton.setBackground(Color.ORANGE);
-        addSeatButton.setForeground(Color.BLACK);
+        addSeatButton.setBackground(CafeColor.LEAF);
+        addSeatButton.setForeground(Color.WHITE);
         addSeatButton.setFocusPainted(false);
         addSeatButton.setBounds(160, 100, 115, 32);
         panel.add(addSeatButton);
 
         deleteSeatButton = new JButton("선택 삭제");
         deleteSeatButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        deleteSeatButton.setBackground(Color.LIGHT_GRAY);
-        deleteSeatButton.setForeground(Color.BLACK);
+        deleteSeatButton.setBackground(CafeColor.LIGHT_WOOD);
+        deleteSeatButton.setForeground(CafeColor.TEXT);
         deleteSeatButton.setFocusPainted(false);
         deleteSeatButton.setBounds(285, 100, 100, 32);
         panel.add(deleteSeatButton);
 
         saveSeatButton = new JButton("배치 저장");
         saveSeatButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        saveSeatButton.setBackground(Color.BLACK);
-        saveSeatButton.setForeground(Color.WHITE);
+        saveSeatButton.setBackground(CafeColor.DARK_BROWN);
+        saveSeatButton.setForeground(CafeColor.CREAM);
         saveSeatButton.setFocusPainted(false);
         saveSeatButton.setBounds(530, 100, 110, 32);
         panel.add(saveSeatButton);
@@ -177,40 +177,40 @@ public class OwnerFrame extends BaseFrame {
 
         JLabel usedBox = new JLabel();
         usedBox.setOpaque(true);
-        usedBox.setBackground(Color.GRAY);
-        usedBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        usedBox.setBackground(CafeColor.USED_SEAT);
+        usedBox.setBorder(BorderFactory.createLineBorder(CafeColor.DARK_BROWN));
         usedBox.setBounds(22, 597, 16, 16);
         panel.add(usedBox);
 
         JLabel usedText = new JLabel("사용 중");
         usedText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        usedText.setForeground(Color.WHITE);
+        usedText.setForeground(CafeColor.CREAM);
         usedText.setBounds(44, 594, 60, 22);
         panel.add(usedText);
 
         JLabel emptyBox = new JLabel();
         emptyBox.setOpaque(true);
-        emptyBox.setBackground(Color.GREEN);
-        emptyBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        emptyBox.setBackground(CafeColor.LEAF_LIGHT);
+        emptyBox.setBorder(BorderFactory.createLineBorder(CafeColor.DARK_BROWN));
         emptyBox.setBounds(112, 597, 16, 16);
         panel.add(emptyBox);
 
         JLabel emptyText = new JLabel("빈자리");
         emptyText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        emptyText.setForeground(Color.WHITE);
+        emptyText.setForeground(CafeColor.CREAM);
         emptyText.setBounds(134, 594, 60, 22);
         panel.add(emptyText);
 
         JLabel help = new JLabel("끌어서 옮기기 · 클릭 선택 · 더블클릭 사용 중/빈자리 전환");
         help.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        help.setForeground(Color.LIGHT_GRAY);
+        help.setForeground(CafeColor.LIGHT_WOOD);
         help.setBounds(200, 594, 310, 22);
         panel.add(help);
 
         emptyCount = new JLabel("빈자리 0 / 0");
         emptyCount.setOpaque(true);
-        emptyCount.setBackground(Color.ORANGE);
-        emptyCount.setForeground(Color.BLACK);
+        emptyCount.setBackground(CafeColor.LEAF);
+        emptyCount.setForeground(Color.WHITE);
         emptyCount.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
         emptyCount.setHorizontalAlignment(JLabel.CENTER);
         emptyCount.setBounds(520, 591, 120, 28);
@@ -219,14 +219,14 @@ public class OwnerFrame extends BaseFrame {
         // ===== 오른쪽: 메뉴 관리 =====
         JLabel menuTitle = new JLabel("메뉴 관리");
         menuTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        menuTitle.setForeground(Color.WHITE);
+        menuTitle.setForeground(CafeColor.CREAM);
         menuTitle.setBounds(665, 70, 200, 25);
         panel.add(menuTitle);
 
         JPanel menuPanel = new JPanel();
         menuPanel.setLayout(null);
-        menuPanel.setBackground(Color.LIGHT_GRAY);
-        menuPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        menuPanel.setBackground(CafeColor.LIGHT_WOOD);
+        menuPanel.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         menuPanel.setBounds(665, 100, 400, 300);
         panel.add(menuPanel);
 
@@ -241,11 +241,11 @@ public class OwnerFrame extends BaseFrame {
         menuTable.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         menuTable.setRowHeight(24);
         menuTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-        menuTable.setSelectionBackground(Color.ORANGE);
-        menuTable.setSelectionForeground(Color.BLACK);
+        menuTable.setSelectionBackground(CafeColor.LEAF_LIGHT);
+        menuTable.setSelectionForeground(CafeColor.TEXT);
         menuTable.getTableHeader().setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        menuTable.getTableHeader().setBackground(Color.BLACK);
-        menuTable.getTableHeader().setForeground(Color.WHITE);
+        menuTable.getTableHeader().setBackground(CafeColor.DARK_BROWN);
+        menuTable.getTableHeader().setForeground(CafeColor.CREAM);
         menuTable.getTableHeader().setReorderingAllowed(false);
         JScrollPane scroll = new JScrollPane(menuTable);
         scroll.setBounds(15, 15, 370, 150);
@@ -253,19 +253,19 @@ public class OwnerFrame extends BaseFrame {
 
         JLabel nameLabel = new JLabel("이름");
         nameLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        nameLabel.setForeground(Color.BLACK);
+        nameLabel.setForeground(CafeColor.TEXT);
         nameLabel.setBounds(15, 172, 100, 20);
         menuPanel.add(nameLabel);
 
         JLabel priceLabel = new JLabel("가격");
         priceLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        priceLabel.setForeground(Color.BLACK);
+        priceLabel.setForeground(CafeColor.TEXT);
         priceLabel.setBounds(175, 172, 100, 20);
         menuPanel.add(priceLabel);
 
         JLabel timeLabel = new JLabel("제조(분)");
         timeLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        timeLabel.setForeground(Color.BLACK);
+        timeLabel.setForeground(CafeColor.TEXT);
         timeLabel.setBounds(295, 172, 100, 20);
         menuPanel.add(timeLabel);
 
@@ -283,24 +283,24 @@ public class OwnerFrame extends BaseFrame {
 
         menuAddButton = new JButton("추가");
         menuAddButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        menuAddButton.setBackground(Color.ORANGE);
-        menuAddButton.setForeground(Color.BLACK);
+        menuAddButton.setBackground(CafeColor.LEAF);
+        menuAddButton.setForeground(Color.WHITE);
         menuAddButton.setFocusPainted(false);
         menuAddButton.setBounds(15, 240, 115, 40);
         menuPanel.add(menuAddButton);
 
         menuEditButton = new JButton("수정");
         menuEditButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        menuEditButton.setBackground(Color.LIGHT_GRAY);
-        menuEditButton.setForeground(Color.BLACK);
+        menuEditButton.setBackground(CafeColor.LIGHT_WOOD);
+        menuEditButton.setForeground(CafeColor.TEXT);
         menuEditButton.setFocusPainted(false);
         menuEditButton.setBounds(140, 240, 115, 40);
         menuPanel.add(menuEditButton);
 
         menuDeleteButton = new JButton("삭제");
         menuDeleteButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        menuDeleteButton.setBackground(Color.LIGHT_GRAY);
-        menuDeleteButton.setForeground(Color.BLACK);
+        menuDeleteButton.setBackground(CafeColor.LIGHT_WOOD);
+        menuDeleteButton.setForeground(CafeColor.TEXT);
         menuDeleteButton.setFocusPainted(false);
         menuDeleteButton.setBounds(265, 240, 120, 40);
         menuPanel.add(menuDeleteButton);
@@ -308,15 +308,15 @@ public class OwnerFrame extends BaseFrame {
         // ===== 오른쪽: 대기 주문 =====
         JLabel orderTitle = new JLabel("대기 주문");
         orderTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        orderTitle.setForeground(Color.WHITE);
+        orderTitle.setForeground(CafeColor.CREAM);
         orderTitle.setBounds(665, 412, 200, 25);
         panel.add(orderTitle);
 
         // 메뉴 표에서 고른 메뉴(Ctrl+클릭으로 여러 개)로 새 주문을 받는다
         orderTakeButton = new JButton("주문 받기");
         orderTakeButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        orderTakeButton.setBackground(Color.LIGHT_GRAY);
-        orderTakeButton.setForeground(Color.BLACK);
+        orderTakeButton.setBackground(CafeColor.LIGHT_WOOD);
+        orderTakeButton.setForeground(CafeColor.TEXT);
         orderTakeButton.setFocusPainted(false);
         orderTakeButton.setBounds(855, 408, 100, 28);
         panel.add(orderTakeButton);
@@ -324,22 +324,22 @@ public class OwnerFrame extends BaseFrame {
         // 맨 앞 주문(제조 중)을 완료로 바꾸고 다음 주문을 제조 중으로
         orderDoneButton = new JButton("제조 완료");
         orderDoneButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        orderDoneButton.setBackground(Color.ORANGE);
-        orderDoneButton.setForeground(Color.BLACK);
+        orderDoneButton.setBackground(CafeColor.LEAF);
+        orderDoneButton.setForeground(Color.WHITE);
         orderDoneButton.setFocusPainted(false);
         orderDoneButton.setBounds(965, 408, 100, 28);
         panel.add(orderDoneButton);
 
         orderPanel = new JPanel();
         orderPanel.setLayout(null);
-        orderPanel.setBackground(Color.LIGHT_GRAY);
-        orderPanel.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        orderPanel.setBackground(CafeColor.LIGHT_WOOD);
+        orderPanel.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         orderPanel.setBounds(665, 440, 400, 175);
         panel.add(orderPanel);
 
         JLabel orderHelp = new JLabel("메뉴 표에서 고르고(Ctrl+클릭 여러 개) [주문 받기]");
         orderHelp.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
-        orderHelp.setForeground(Color.LIGHT_GRAY);
+        orderHelp.setForeground(CafeColor.LIGHT_WOOD);
         orderHelp.setBounds(665, 618, 400, 20);
         panel.add(orderHelp);
 
@@ -481,20 +481,20 @@ public class OwnerFrame extends BaseFrame {
 
             JLabel no = new JLabel(order.getOrderNo());
             no.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-            no.setForeground(Color.BLACK);
+            no.setForeground(CafeColor.TEXT);
             no.setBounds(15, y, 60, 30);
             orderPanel.add(no);
 
             JLabel item = new JLabel(order.getItemText());
             item.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-            item.setForeground(Color.BLACK);
+            item.setForeground(CafeColor.TEXT);
             item.setToolTipText(order.getItemText());
             item.setBounds(80, y, 170, 30);
             orderPanel.add(item);
 
             JLabel time = new JLabel(order.getTimeText());
             time.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-            time.setForeground(Color.DARK_GRAY);
+            time.setForeground(CafeColor.SUB_TEXT);
             time.setBounds(255, y, 50, 30);
             orderPanel.add(time);
 
@@ -504,18 +504,18 @@ public class OwnerFrame extends BaseFrame {
             state.setHorizontalAlignment(JLabel.CENTER);
             state.setBounds(315, y + 4, 70, 22);
             if (order.getStatus().equals(Order.MAKING)) {
-                state.setBackground(Color.ORANGE);
+                state.setBackground(CafeColor.LEAF);
             } else {
-                state.setBackground(Color.WHITE);
+                state.setBackground(CafeColor.PAPER);
             }
-            state.setForeground(Color.BLACK);
+            state.setForeground(CafeColor.TEXT);
             orderPanel.add(state);
             i++;
         }
         if (i == 0) {
             JLabel none = new JLabel("대기 중인 주문이 없어요");
             none.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-            none.setForeground(Color.DARK_GRAY);
+            none.setForeground(CafeColor.SUB_TEXT);
             none.setBounds(15, 12, 300, 30);
             orderPanel.add(none);
         }
@@ -524,13 +524,13 @@ public class OwnerFrame extends BaseFrame {
         String more = remainCount > 3 ? " (외 " + (remainCount - 3) + "건)" : "";
         JLabel remain = new JLabel("남은 주문 " + remainCount + "건 · 약 " + cafe.timeWaiting().toMinutes() + "분" + more);
         remain.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        remain.setForeground(Color.DARK_GRAY);
+        remain.setForeground(CafeColor.SUB_TEXT);
         remain.setBounds(15, 130, 220, 30);
         orderPanel.add(remain);
 
         JLabel pickup = new JLabel(cafe.timePickup().format(DateTimeFormatter.ofPattern("HH:mm")) + " 픽업 예상");
         pickup.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        pickup.setForeground(Color.BLACK);
+        pickup.setForeground(CafeColor.LEAF_DARK);
         pickup.setHorizontalAlignment(JLabel.RIGHT);
         pickup.setBounds(210, 130, 175, 30);
         orderPanel.add(pickup);

@@ -20,8 +20,8 @@ public class SeatLayoutPanel extends JPanel {
         this.editable = editable;
         this.listener = listener;
         setLayout(null);
-        setBackground(Color.LIGHT_GRAY);
-        setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        setBackground(CafeColor.LIGHT_WOOD);
+        setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
     }
 
     // 카페를 바꾸면 그 카페의 자리로 다시 그린다
@@ -50,11 +50,11 @@ public class SeatLayoutPanel extends JPanel {
     // 창가와 입구 그리기
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setColor(Color.CYAN);
+        g.setColor(CafeColor.LEAF_LIGHT);
         g.fillRect(30, 2, 270, 6);
-        g.setColor(Color.ORANGE);
+        g.setColor(CafeColor.LEAF);
         g.fillRect(510, HEIGHT - 8, 80, 6);
-        g.setColor(Color.DARK_GRAY);
+        g.setColor(CafeColor.SUB_TEXT);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
         g.drawString("창가", 30, 24);
         g.drawString("입구", 538, HEIGHT - 14);
@@ -179,16 +179,16 @@ public class SeatLayoutPanel extends JPanel {
         // 사용 중 = 회색, 빈자리 = 초록, 선택한 자리 = 굵은 주황 테두리
         void paintState() {
             if (seat.isOccupied()) {
-                setBackground(Color.GRAY);
-                setForeground(Color.WHITE);
+                setBackground(CafeColor.USED_SEAT);
+                setForeground(CafeColor.CREAM);
             } else {
-                setBackground(Color.GREEN);
-                setForeground(Color.BLACK);
+                setBackground(CafeColor.LEAF_LIGHT);
+                setForeground(CafeColor.LEAF_DARK);
             }
             if (editable && seat == selected) {
-                setBorder(BorderFactory.createLineBorder(Color.ORANGE, 4));
+                setBorder(BorderFactory.createLineBorder(CafeColor.LEAF, 4));
             } else {
-                setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+                setBorder(BorderFactory.createLineBorder(CafeColor.DARK_BROWN, 2));
             }
         }
     }

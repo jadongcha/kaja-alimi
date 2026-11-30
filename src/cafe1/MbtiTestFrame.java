@@ -76,60 +76,60 @@ public class MbtiTestFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         // ===== 제목줄 =====
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 820, 55);
         panel.add(header);
 
         JLabel title = new JLabel("카페 MBTI 검사", CafeApp.icon("mbti.png"), JLabel.LEFT);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(20, 12, 300, 30);
         header.add(title);
 
         numberLabel = new JLabel("");
         numberLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        numberLabel.setForeground(Color.WHITE);
+        numberLabel.setForeground(CafeColor.CREAM);
         numberLabel.setHorizontalAlignment(JLabel.RIGHT);
         numberLabel.setBounds(680, 12, 100, 30);
         header.add(numberLabel);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 55, 820, 4);
         panel.add(line);
 
         // ===== 질문 박스 =====
         JPanel box = new JPanel();
         box.setLayout(null);
-        box.setBackground(Color.LIGHT_GRAY);
-        box.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        box.setBackground(CafeColor.LIGHT_WOOD);
+        box.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         box.setBounds(20, 75, 765, 425);
         panel.add(box);
 
         // 진행 막대 (8문제 중 몇 번째)
         progressBar = new JProgressBar(0, QUESTIONS.length);
-        progressBar.setForeground(Color.ORANGE);
-        progressBar.setBackground(Color.WHITE);
-        progressBar.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        progressBar.setForeground(CafeColor.LEAF);
+        progressBar.setBackground(CafeColor.PAPER);
+        progressBar.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE));
         progressBar.setBounds(25, 25, 715, 14);
         box.add(progressBar);
 
         category = new JLabel(CATEGORY[stage]);
         category.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        category.setForeground(Color.BLACK);
+        category.setForeground(CafeColor.TEXT);
         category.setBounds(25, 52, 300, 20);
         box.add(category);
 
         questionLabel = new JLabel("");
         questionLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 22));
-        questionLabel.setForeground(Color.BLACK);
+        questionLabel.setForeground(CafeColor.TEXT);
         questionLabel.setBounds(25, 74, 700, 35);
         box.add(questionLabel);
 
@@ -145,7 +145,7 @@ public class MbtiTestFrame extends BaseFrame {
         for (int i = 0; i < 4; i++) {
             answerButtons[i] = new JRadioButton("");
             answerButtons[i].setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
-            answerButtons[i].setForeground(Color.BLACK);
+            answerButtons[i].setForeground(CafeColor.TEXT);
             answerButtons[i].setFocusPainted(false);
             answerButtons[i].setBorderPainted(true);
             answerButtons[i].setBounds(answerPos[i][0], answerPos[i][1], answerPos[i][2], answerPos[i][3]);
@@ -165,16 +165,16 @@ public class MbtiTestFrame extends BaseFrame {
         // 이전 / 다음 버튼
         prevButton = new JButton("이전");
         prevButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        prevButton.setBackground(Color.LIGHT_GRAY);
-        prevButton.setForeground(Color.BLACK);
+        prevButton.setBackground(CafeColor.LIGHT_WOOD);
+        prevButton.setForeground(CafeColor.TEXT);
         prevButton.setFocusPainted(false);
         prevButton.setBounds(25, 360, 120, 42);
         box.add(prevButton);
 
         nextButton = new JButton("다음");
         nextButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        nextButton.setBackground(Color.ORANGE);
-        nextButton.setForeground(Color.BLACK);
+        nextButton.setBackground(CafeColor.LEAF);
+        nextButton.setForeground(Color.WHITE);
         nextButton.setFocusPainted(false);
         nextButton.setBounds(620, 360, 120, 42);
         box.add(nextButton);
@@ -223,13 +223,13 @@ public class MbtiTestFrame extends BaseFrame {
     void paintAnswers() {
         for (int i = 0; i < 4; i++) {
             if (answerButtons[i].isSelected()) {
-                answerButtons[i].setBackground(Color.GREEN);
+                answerButtons[i].setBackground(CafeColor.LEAF_LIGHT);
                 answerButtons[i].setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-                answerButtons[i].setBorder(BorderFactory.createLineBorder(Color.ORANGE, 3));
+                answerButtons[i].setBorder(BorderFactory.createLineBorder(CafeColor.LEAF, 3));
             } else {
-                answerButtons[i].setBackground(Color.WHITE);
+                answerButtons[i].setBackground(CafeColor.PAPER);
                 answerButtons[i].setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
-                answerButtons[i].setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+                answerButtons[i].setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
             }
         }
     }

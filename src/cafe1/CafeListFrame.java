@@ -43,95 +43,95 @@ public class CafeListFrame extends BaseFrame {
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(Color.DARK_GRAY);
+        panel.setBackground(CafeColor.BROWN);
         add(panel);
 
         // ===== 제목줄 =====
         JPanel header = new JPanel();
         header.setLayout(null);
-        header.setBackground(Color.BLACK);
+        header.setBackground(CafeColor.DARK_BROWN);
         header.setBounds(0, 0, 1000, 55);
         panel.add(header);
 
         JLabel title = new JLabel("카자 알리미", CafeApp.icon("logo.png"), JLabel.LEFT);
         title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        title.setForeground(Color.WHITE);
+        title.setForeground(CafeColor.CREAM);
         title.setBounds(15, 5, 300, 45);
         header.add(title);
 
         welcomeLabel = new JLabel(customer.getName() + " 님, 어디로 가볼까요?");
         welcomeLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        welcomeLabel.setForeground(Color.WHITE);
+        welcomeLabel.setForeground(CafeColor.CREAM);
         welcomeLabel.setHorizontalAlignment(JLabel.RIGHT);
         welcomeLabel.setBounds(560, 12, 290, 32);
         header.add(welcomeLabel);
 
         logoutButton = new JButton("로그아웃");
         logoutButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        logoutButton.setBackground(Color.LIGHT_GRAY);
-        logoutButton.setForeground(Color.BLACK);
+        logoutButton.setBackground(CafeColor.LIGHT_WOOD);
+        logoutButton.setForeground(CafeColor.TEXT);
         logoutButton.setFocusPainted(false);
         logoutButton.setBounds(870, 12, 95, 32);
         header.add(logoutButton);
 
         JLabel line = new JLabel();
         line.setOpaque(true);
-        line.setBackground(Color.ORANGE);
+        line.setBackground(CafeColor.LEAF);
         line.setBounds(0, 55, 1000, 4);
         panel.add(line);
 
         // ===== 왼쪽 위: 카페 MBTI =====
         JLabel mbtiTitle = new JLabel("카페 MBTI");
         mbtiTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        mbtiTitle.setForeground(Color.WHITE);
+        mbtiTitle.setForeground(CafeColor.CREAM);
         mbtiTitle.setBounds(20, 70, 200, 25);
         panel.add(mbtiTitle);
 
         JPanel mbtiBox = new JPanel();
         mbtiBox.setLayout(null);
-        mbtiBox.setBackground(Color.LIGHT_GRAY);
-        mbtiBox.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        mbtiBox.setBackground(CafeColor.LIGHT_WOOD);
+        mbtiBox.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         mbtiBox.setBounds(20, 98, 300, 250);
         panel.add(mbtiBox);
 
         myTypeText = new JLabel("나의 카페 유형");
         myTypeText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        myTypeText.setForeground(Color.DARK_GRAY);
+        myTypeText.setForeground(CafeColor.SUB_TEXT);
         myTypeText.setBounds(20, 15, 260, 20);
         mbtiBox.add(myTypeText);
 
         myTypeLabel = new JLabel("");
         myTypeLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 38));
-        myTypeLabel.setForeground(Color.BLACK);
+        myTypeLabel.setForeground(CafeColor.LEAF_DARK);
         myTypeLabel.setBounds(20, 35, 260, 48);
         mbtiBox.add(myTypeLabel);
 
         nickname = new JLabel("");
         nickname.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        nickname.setForeground(Color.BLACK);
+        nickname.setForeground(CafeColor.TEXT);
         nickname.setBounds(20, 85, 260, 22);
         mbtiBox.add(nickname);
 
         mbtiDesc = new JLabel("<html>몇 가지 질문에 답하면 나에게 맞는<br>카페 유형을 알려드려요.</html>");
         mbtiDesc.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        mbtiDesc.setForeground(Color.DARK_GRAY);
+        mbtiDesc.setForeground(CafeColor.SUB_TEXT);
         mbtiDesc.setBounds(20, 110, 260, 36);
         mbtiBox.add(mbtiDesc);
 
         // 이미지: 전구 아이콘
         mbtiStartButton = new JButton("카페 MBTI 검사하기", CafeApp.icon("mbti.png"));
         mbtiStartButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        mbtiStartButton.setBackground(Color.ORANGE);
-        mbtiStartButton.setForeground(Color.BLACK);
+        mbtiStartButton.setBackground(CafeColor.LEAF);
+        mbtiStartButton.setForeground(Color.WHITE);
         mbtiStartButton.setFocusPainted(false);
         mbtiStartButton.setBounds(20, 155, 260, 38);
         mbtiBox.add(mbtiStartButton);
 
         mbtiResultButton = new JButton("지난 결과 보기");
         mbtiResultButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        mbtiResultButton.setBackground(Color.WHITE);
-        mbtiResultButton.setForeground(Color.BLACK);
+        mbtiResultButton.setBackground(CafeColor.PAPER);
+        mbtiResultButton.setForeground(CafeColor.TEXT);
         mbtiResultButton.setFocusPainted(false);
         mbtiResultButton.setBounds(20, 200, 260, 32);
         mbtiBox.add(mbtiResultButton);
@@ -139,20 +139,20 @@ public class CafeListFrame extends BaseFrame {
         // ===== 왼쪽 아래: 찾기 · 정렬 =====
         JLabel filterTitle = new JLabel("찾기 · 정렬");
         filterTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        filterTitle.setForeground(Color.WHITE);
+        filterTitle.setForeground(CafeColor.CREAM);
         filterTitle.setBounds(20, 360, 200, 25);
         panel.add(filterTitle);
 
         JPanel filterBox = new JPanel();
         filterBox.setLayout(null);
-        filterBox.setBackground(Color.LIGHT_GRAY);
-        filterBox.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        filterBox.setBackground(CafeColor.LIGHT_WOOD);
+        filterBox.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         filterBox.setBounds(20, 388, 300, 200);
         panel.add(filterBox);
 
         JLabel searchLabel = new JLabel("카페 이름");
         searchLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        searchLabel.setForeground(Color.BLACK);
+        searchLabel.setForeground(CafeColor.TEXT);
         searchLabel.setBounds(20, 12, 100, 20);
         filterBox.add(searchLabel);
 
@@ -163,45 +163,45 @@ public class CafeListFrame extends BaseFrame {
 
         JLabel sortLabel = new JLabel("정렬");
         sortLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        sortLabel.setForeground(Color.BLACK);
+        sortLabel.setForeground(CafeColor.TEXT);
         sortLabel.setBounds(20, 72, 100, 20);
         filterBox.add(sortLabel);
 
         String[] sorts = {"내 유형과 잘 맞는 순", "빈자리 많은 순", "대기시간 짧은 순"};
         sortBox = new JComboBox<String>(sorts);
         sortBox.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        sortBox.setBackground(Color.WHITE);
+        sortBox.setBackground(CafeColor.PAPER);
         sortBox.setBounds(20, 94, 260, 30);
         filterBox.add(sortBox);
 
         emptyOnlyCheck = new JCheckBox("빈자리 있는 카페만");
         emptyOnlyCheck.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        emptyOnlyCheck.setForeground(Color.BLACK);
-        emptyOnlyCheck.setBackground(Color.LIGHT_GRAY);
+        emptyOnlyCheck.setForeground(CafeColor.TEXT);
+        emptyOnlyCheck.setBackground(CafeColor.LIGHT_WOOD);
         emptyOnlyCheck.setBounds(16, 134, 260, 24);
         filterBox.add(emptyOnlyCheck);
 
         myTypeOnlyCheck = new JCheckBox("내 유형과 3글자 이상 일치");
         myTypeOnlyCheck.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        myTypeOnlyCheck.setForeground(Color.BLACK);
-        myTypeOnlyCheck.setBackground(Color.LIGHT_GRAY);
+        myTypeOnlyCheck.setForeground(CafeColor.TEXT);
+        myTypeOnlyCheck.setBackground(CafeColor.LIGHT_WOOD);
         myTypeOnlyCheck.setBounds(16, 162, 260, 24);
         filterBox.add(myTypeOnlyCheck);
 
         // ===== 오른쪽: 카페 목록 =====
         listTitle = new JLabel("카페 목록");
         listTitle.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-        listTitle.setForeground(Color.WHITE);
+        listTitle.setForeground(CafeColor.CREAM);
         listTitle.setBounds(345, 70, 400, 25);
         panel.add(listTitle);
 
         // 카페가 많아지면 스크롤되도록 JScrollPane 안에 넣음
         listPanel = new JPanel();
         listPanel.setLayout(null);
-        listPanel.setBackground(Color.LIGHT_GRAY);
+        listPanel.setBackground(CafeColor.LIGHT_WOOD);
 
         listScroll = new JScrollPane(listPanel);
-        listScroll.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+        listScroll.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
         listScroll.getVerticalScrollBar().setUnitIncrement(16);
         listScroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         listScroll.setBounds(345, 98, 620, 490);
@@ -313,7 +313,7 @@ public class CafeListFrame extends BaseFrame {
         if (result.isEmpty()) {
             JLabel none = new JLabel("조건에 맞는 카페가 없어요", JLabel.CENTER);
             none.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
-            none.setForeground(Color.DARK_GRAY);
+            none.setForeground(CafeColor.SUB_TEXT);
             none.setBounds(12, 40, 565, 30);
             listPanel.add(none);
         }
@@ -339,7 +339,7 @@ public class CafeListFrame extends BaseFrame {
 
         public CafeCardPanel(final Cafe cafe, String myType) {
             setLayout(null);
-            setBackground(Color.WHITE);
+            setBackground(CafeColor.PAPER);
 
             String cafeType = cafe.getTypeText();
             int match = myType == null ? -1 : CafeType.countMatch(myType, cafeType);
@@ -348,9 +348,9 @@ public class CafeListFrame extends BaseFrame {
             boolean full = empty == 0;
 
             if (match == 4) {
-                setBorder(BorderFactory.createLineBorder(Color.ORANGE, 3)); // 내 유형과 똑같은 카페
+                setBorder(BorderFactory.createLineBorder(CafeColor.LEAF, 3)); // 내 유형과 똑같은 카페
             } else {
-                setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
+                setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE, 2));
             }
 
             // 이미지: 카페 아이콘
@@ -360,7 +360,7 @@ public class CafeListFrame extends BaseFrame {
 
             JLabel name = new JLabel(cafe.getName());
             name.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 16));
-            name.setForeground(Color.BLACK);
+            name.setForeground(CafeColor.TEXT);
             name.setBounds(70, 10, 190, 25);
             add(name);
 
@@ -370,13 +370,13 @@ public class CafeListFrame extends BaseFrame {
             type.setHorizontalAlignment(JLabel.CENTER);
             type.setBounds(270, 12, 140, 22);
             if (match == 4) {
-                type.setBackground(Color.ORANGE);
+                type.setBackground(CafeColor.LEAF);
             } else if (match >= 3) {
-                type.setBackground(Color.GREEN);
+                type.setBackground(CafeColor.LEAF_LIGHT);
             } else {
-                type.setBackground(Color.LIGHT_GRAY);
+                type.setBackground(CafeColor.LIGHT_WOOD);
             }
-            type.setForeground(Color.BLACK);
+            type.setForeground(CafeColor.TEXT);
             add(type);
 
             Duration wait = cafe.timeWaiting();
@@ -389,27 +389,27 @@ public class CafeListFrame extends BaseFrame {
             }
             JLabel info = new JLabel(waitText);
             info.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-            info.setForeground(Color.DARK_GRAY);
+            info.setForeground(CafeColor.SUB_TEXT);
             info.setBounds(70, 38, 340, 20);
             add(info);
 
             JLabel seatText = new JLabel("빈자리");
             seatText.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-            seatText.setForeground(Color.DARK_GRAY);
+            seatText.setForeground(CafeColor.SUB_TEXT);
             seatText.setBounds(18, 72, 50, 20);
             add(seatText);
 
             JProgressBar seatBar = new JProgressBar(0, Math.max(1, all));
             seatBar.setValue(empty);
-            seatBar.setForeground(Color.ORANGE);
-            seatBar.setBackground(Color.WHITE);
-            seatBar.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+            seatBar.setForeground(CafeColor.LEAF);
+            seatBar.setBackground(CafeColor.PAPER);
+            seatBar.setBorder(BorderFactory.createLineBorder(CafeColor.WOOD_LINE));
             seatBar.setBounds(70, 76, 260, 12);
             add(seatBar);
 
             JLabel seatCount = new JLabel(full ? "만석" : empty + " / " + all);
             seatCount.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-            seatCount.setForeground(full ? Color.RED : Color.BLACK);
+            seatCount.setForeground(full ? CafeColor.ERROR : CafeColor.TEXT);
             seatCount.setBounds(340, 70, 70, 22);
             add(seatCount);
 
@@ -418,11 +418,11 @@ public class CafeListFrame extends BaseFrame {
             goButton.setFocusPainted(false);
             goButton.setBounds(428, 30, 120, 46);
             if (full) {
-                goButton.setBackground(Color.LIGHT_GRAY);
-                goButton.setForeground(Color.DARK_GRAY);
+                goButton.setBackground(CafeColor.LIGHT_WOOD);
+                goButton.setForeground(CafeColor.SUB_TEXT);
             } else {
-                goButton.setBackground(Color.ORANGE);
-                goButton.setForeground(Color.BLACK);
+                goButton.setBackground(CafeColor.LEAF);
+                goButton.setForeground(Color.WHITE);
             }
             add(goButton);
 
