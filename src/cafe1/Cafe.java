@@ -111,7 +111,7 @@ public class Cafe {
         return orders.size();
     }
 
-    // 새 주문 받기. 대기 중인 주문이 없으면 바로 제조 중
+    // 예시 주문 넣기 (makeSampleData 에서 사용). 대기 중인 주문이 없으면 바로 제조 중
     public Order addOrder(String customer, Vector<MenuItem> items) {
         Order order = new Order("A-" + nextOrderNo, customer, LocalDateTime.now());
         nextOrderNo++;
