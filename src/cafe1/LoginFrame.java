@@ -1,8 +1,10 @@
 package cafe1;
 
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
-public class LoginFrame extends JFrame {
+
+public class LoginFrame extends BaseFrame {
 
     JTextField idField;
     JPasswordField pwField;
@@ -15,6 +17,7 @@ public class LoginFrame extends JFrame {
         setSize(420, 480);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -27,10 +30,12 @@ public class LoginFrame extends JFrame {
         header.setBounds(0, 0, 420, 50);
         panel.add(header);
 
-        JLabel title = new JLabel("카자 알리미");
+        // 이미지 1: 로고
+        JLabel title = new JLabel("카자 알리미", CafeApp.icon("logo.png"), JLabel.LEFT);
+        title.setIconTextGap(10);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
         title.setForeground(Color.WHITE);
-        title.setBounds(20, 10, 300, 30);
+        title.setBounds(15, 3, 300, 44);
         header.add(title);
 
         JLabel line = new JLabel();
@@ -95,7 +100,7 @@ public class LoginFrame extends JFrame {
         userLoginButton.setBounds(180, 220, 140, 40);
         box.add(userLoginButton);
 
-        errorLabel = new JLabel("아이디 또는 비밀번호가 틀렸습니다");
+        errorLabel = new JLabel("");
         errorLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         errorLabel.setForeground(Color.RED);
         errorLabel.setBounds(25, 268, 295, 20);
@@ -109,12 +114,92 @@ public class LoginFrame extends JFrame {
 
         JLabel signUp = new JLabel("회원가입");
         signUp.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
-        signUp.setForeground(Color.ORANGE);
+        signUp.setForeground(Color.BLUE);
+        signUp.setCursor(new Cursor(Cursor.HAND_CURSOR));
         signUp.setBounds(140, 295, 80, 20);
         box.add(signUp);
+
+        // ===== 이벤트 =====
+        ownerLoginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                storeLogin();
+            }
+        });
+        userLoginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                userLogin();
+            }
+        });
+        // 비밀번호 칸에서 Enter 를 누르면 사용자 로그인
+        pwField.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                userLogin();
+            }
+        });
+        signUp.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                new SignUpFrame().setVisible(true);
+            }
+        });
+    }
+
+    // [1] storeLogin - 가게 로그인 버튼
+    void storeLogin() {
+        login("OWNER");
+    }
+
+    // [2] userLogin - 사용자 로그인 버튼
+    void userLogin() {
+        login("CUSTOMER");
+    }
+
+    // 가게/사용자 로그인 공통 처리
+    private void login(String type) {
+        String id = idField.getText().trim();
+        String pw = new String(pwField.getPassword());
+
+        if (emptyUserInfo(id, pw)) {
+            return;
+        }
+        try {
+            User user = errorUserInfo(id, pw, type);
+            SoundPlayer.play(SoundPlayer.DING);
+            dispose();
+            user.openMainScreen();
+        } catch (LoginFailedException e) {
+            SoundPlayer.play(SoundPlayer.ERROR);
+            errorLabel.setText(e.getMessage());
+        }
+    }
+
+    // [3] emptyUserInfo - 아이디나 비밀번호가 비어 있으면 입력하라는 메시지를 띄운다
+    boolean emptyUserInfo(String id, String pw) {
+        if (id.isEmpty() || pw.isEmpty()) {
+            errorLabel.setText("아이디와 비밀번호를 모두 입력하세요");
+            SoundPlayer.play(SoundPlayer.ERROR);
+            return true;
+        }
+        return false;
+    }
+
+    // [4] errorUserInfo - 정보가 틀리거나 계정 종류가 다르면 LoginFailedException 을 던진다
+    User errorUserInfo(String id, String pw, String type) throws LoginFailedException {
+        User user = CafeApp.users.findById(id);
+        if (user == null) {
+            throw new LoginFailedException("없는 아이디입니다");
+        }
+        if (!user.getPassword().equals(pw)) {
+            throw new LoginFailedException("비밀번호가 틀렸습니다");
+        }
+        if (!user.getType().equals(type)) {
+            throw new LoginFailedException(user.getTypeName() + " 계정입니다. "
+                    + user.getTypeName() + " 로그인 버튼을 눌러 주세요");
+        }
+        return user;
     }
 
     public static void main(String[] args) {
+        CafeApp.init();
         LoginFrame frame = new LoginFrame();
         frame.setVisible(true);
     }

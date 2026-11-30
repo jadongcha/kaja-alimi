@@ -1,11 +1,12 @@
 package cafe1;
 
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 
 // 로그인 화면의 "회원가입" -> 이 화면
 // 아이디가 겹치지 않으면 새 계정 저장 (기획 5번)
-public class SignUpFrame extends JFrame {
+public class SignUpFrame extends BaseFrame {
 
     JRadioButton customerRadio;
     JRadioButton ownerRadio;
@@ -17,12 +18,14 @@ public class SignUpFrame extends JFrame {
     JLabel errorLabel;
     JButton signUpButton;
     JButton cancelButton;
+    String checkedId = null;   // 중복 확인을 통과한 아이디
 
     public SignUpFrame() {
         setTitle("카자 알리미 - 회원가입");
         setSize(420, 600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setResizable(false);
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
@@ -87,7 +90,7 @@ public class SignUpFrame extends JFrame {
         idLabel.setBounds(25, 78, 100, 20);
         box.add(idLabel);
 
-        idField = new JTextField("bake_owner");
+        idField = new JTextField();
         idField.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         idField.setBounds(25, 100, 195, 32);
         box.add(idField);
@@ -134,7 +137,7 @@ public class SignUpFrame extends JFrame {
         box.add(nameField);
 
         // 오류 메시지 (아이디 중복, 비밀번호 불일치, 빈칸 등)
-        errorLabel = new JLabel("이미 사용 중인 아이디입니다");
+        errorLabel = new JLabel("");
         errorLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         errorLabel.setForeground(Color.RED);
         errorLabel.setBounds(25, 334, 295, 20);
@@ -155,9 +158,107 @@ public class SignUpFrame extends JFrame {
         cancelButton.setFocusPainted(false);
         cancelButton.setBounds(25, 418, 295, 32);
         box.add(cancelButton);
+
+        // ===== 이벤트 =====
+        idCheckButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                checkId();
+            }
+        });
+        signUpButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                onlyUserSignup();
+            }
+        });
+        cancelButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
+    }
+
+    // 중복 확인 버튼
+    void checkId() {
+        String id = idField.getText().trim();
+        if (id.isEmpty()) {
+            showError("아이디를 입력하세요");
+            return;
+        }
+        if (!isValidText(id)) {
+            showError("아이디에 공백이나 | 는 쓸 수 없습니다");
+            return;
+        }
+        if (CafeApp.users.findById(id) != null) {
+            showError("이미 사용 중인 아이디입니다");
+            checkedId = null;
+        } else {
+            errorLabel.setForeground(Color.BLUE);
+            errorLabel.setText("사용할 수 있는 아이디입니다");
+            checkedId = id;
+        }
+    }
+
+    // [5] onlyUserSignup - 아이디가 중복되지 않으면 새 계정을 저장한다
+    void onlyUserSignup() {
+        String id = idField.getText().trim();
+        String pw = new String(pwField.getPassword());
+        String pwCheck = new String(pwCheckField.getPassword());
+        String name = nameField.getText().trim();
+
+        if (id.isEmpty() || pw.isEmpty()) {
+            showError("아이디와 비밀번호를 입력하세요");
+            return;
+        }
+        if (!isValidText(id) || pw.contains("|") || name.contains("|")) {
+            showError("공백이나 | 는 쓸 수 없습니다");
+            return;
+        }
+        if (CafeApp.users.findById(id) != null) {
+            showError("이미 사용 중인 아이디입니다");
+            return;
+        }
+        if (!id.equals(checkedId)) {
+            showError("아이디 중복 확인을 눌러 주세요");
+            return;
+        }
+        if (pw.length() < 4) {
+            showError("비밀번호는 4자리 이상이어야 합니다");
+            return;
+        }
+        if (!pw.equals(pwCheck)) {
+            showError("비밀번호 확인이 일치하지 않습니다");
+            return;
+        }
+        if (name.isEmpty()) {
+            name = id;
+        }
+
+        User user;
+        if (ownerRadio.isSelected()) {
+            user = new Owner(id, pw, name);
+        } else {
+            user = new Customer(id, pw, name);
+        }
+        CafeApp.users.save(user);
+        CafeApp.save();
+        SoundPlayer.play(SoundPlayer.DING);
+        JOptionPane.showMessageDialog(this, name + " 님, 가입되었습니다.\n로그인 화면에서 "
+                + user.getTypeName() + " 로그인을 눌러 주세요.", "회원가입 완료", JOptionPane.INFORMATION_MESSAGE);
+        dispose();
+    }
+
+    private boolean isValidText(String text) {
+        return !text.contains(" ") && !text.contains("|");
+    }
+
+    private void showError(String message) {
+        errorLabel.setForeground(Color.RED);
+        errorLabel.setText(message);
+        SoundPlayer.play(SoundPlayer.ERROR);
     }
 
     public static void main(String[] args) {
+        CafeApp.init();
         SignUpFrame frame = new SignUpFrame();
         frame.setVisible(true);
     }
